@@ -126,6 +126,12 @@ const management = {
     "Visitors approach through Villa Larca’s municipal tourism complex, with riverside recreation and campsite facilities.",
     "L’accesso avviene dal complesso turistico comunale di Villa Larca, con area balneare e campeggio lungo il torrente.",
     "访客从拉尔卡镇政府的旅游综合区进入，溪旁设有浴场和露营设施。"
+  ],
+  "rocsen": [
+    "La Fundación M. Rocsen gestiona el museo, conserva la colección y organiza la atención a visitantes.",
+    "Fundación M. Rocsen runs the museum, preserves the collection and manages visitor services.",
+    "La Fundación M. Rocsen gestisce il museo, conserva la collezione e cura l’accoglienza.",
+    "罗克森基金会负责博物馆运营、藏品保管及访客接待。"
   ]
 } as const;
 
@@ -567,7 +573,8 @@ const guides: Record<string, Guide> = {
     ]
   },
   "museo-rocsen": {
-    "management": "privateVenue",
+    "management": "rocsen",
+    "managementSource": "https://www.museorocsen.org/",
     "photo": [
       "Desde el acceso, fotografiá la repetición de arcos del edificio; en las salas, seguí las indicaciones del museo.",
       "From the approach, frame the building’s repeating arches. Follow the museum’s rules inside.",

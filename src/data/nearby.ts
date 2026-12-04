@@ -548,7 +548,7 @@ export const nearby: Attraction[] = [
   {
     "slug": "yucat",
     "name": "Parque Temático Yucat",
-    "address": "Cerro de Oro · Villa de Merlo",
+    "address": "Laurel 398 · Cerro de Oro, Villa de Merlo",
     "province": "San Luis",
     "source": "https://yucatparquetematico.com.ar/",
     "imageSource": "https://yucatparquetematico.com.ar/assets/img/recreacion-territorio-800.webp?v=tnfaqd",
@@ -828,9 +828,9 @@ export const nearby: Attraction[] = [
   {
     "slug": "museo-rocsen",
     "name": "Museo Rocsen",
-    "address": "Paraje San Huberto · Nono, Córdoba",
+    "address": "Av. Los Porteños km 5 · Alto de la Quinta, Nono",
     "province": "Córdoba",
-    "source": "https://www.nonoturismo.gob.ar/museo-rocsen/",
+    "source": "https://www.museorocsen.org/",
     "imageSource": "https://www.nonoturismo.gob.ar/wp-content/uploads/2016/10/image.png",
     "image": "/images/nearby/museo-rocsen.webp",
     "map": "https://www.google.com/maps/search/?api=1&query=Museo%20Rocsen%2C%20Paraje%20San%20Huberto%2C%20Nono%2C%20C%C3%B3rdoba%2C%20C%C3%B3rdoba%2C%20Argentina",
