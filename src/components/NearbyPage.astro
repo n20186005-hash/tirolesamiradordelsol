@@ -1,7 +1,7 @@
 ---
 import SerranoRoute from "./SerranoRoute.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { nearby, nearbyAlternates, nearbyLabels, nearbyLocales, nearbyPath } from "../data/nearby";
+import { nearby, nearbyAlternates, nearbyLabels, nearbyLocales, nearbyPath, nearbyRoutes } from "../data/nearby";
 import { contentByLocale, localizedPath, type Locale } from "../data/site";
 import { legalContentByLocale, localizedLegalPath } from "../data/legal";
 
@@ -15,6 +15,22 @@ const legal = legalContentByLocale[locale].footerLinks;
 const canonical = nearbyPath(locale, slug);
 const origin = Astro.site!.origin;
 const title = entry?.name ?? copy.title;
+const province = entry?.province ?? "San Luis";
+const groups = nearbyRoutes
+  .filter((route) => !entry || route.places.includes(entry.slug))
+  .map((route) => ({
+    label: route.label[i],
+    places: nearby.filter((place) => place !== entry && route.places.includes(place.slug)),
+  }));
+const photoLabel = ["Fuente de la foto", "Photo source", "Fonte della foto", "实景照片来源"][i];
+const visitorSource = ["Información para la visita", "Visitor information", "Informazioni per la visita", "参观资料"][i];
+const allPlaces = ["Ver todos los lugares", "See all attractions", "Vedi tutte le attrazioni", "查看全部周边景点"][i];
+const directoryDescription = [
+  "Elegí lugares para visitar en Merlo y sus alrededores, desde el casco histórico hasta las sierras y los embalses.",
+  "Explore places to visit in and around Merlo, from the historic centre to the mountain ridge and reservoirs.",
+  "Scopri i luoghi da visitare a Merlo e dintorni, dal centro storico alle sierras e ai laghi artificiali.",
+  "按路线查找梅洛镇及周边景点，从历史街区到山脊观景点和水库。",
+][i];
 const schema = entry ? {
   "@context": "https://schema.org",
   "@type": "TouristAttraction",
@@ -23,14 +39,14 @@ const schema = entry ? {
   description: entry.summary[i],
   image: new URL(entry.image, origin).href,
   hasMap: entry.map,
-  address: entry.address + ", San Luis, Argentina",
+  address: entry.address + `, ${province}, Argentina`,
   url: origin + canonical,
 } : null;
 const languageNames = ["Español", "English", "Italiano", "中文"];
 ---
 
-<BaseLayout locale={locale} title={entry ? `${title} | Villa de Merlo, San Luis` : title}
-  description={entry?.summary[i] ?? nearby.map((place) => place.name).slice(0, 3).join(" · ")}
+<BaseLayout locale={locale} title={entry ? `${title} | ${province}, Argentina` : title}
+  description={entry?.summary[i] ?? directoryDescription}
   canonicalPath={canonical} alternateUrls={nearbyAlternates(origin, slug)} structuredData={schema}
   socialImage={entry && { path: entry.image, alt: entry.name }}>
   <header class="border-b border-stone-200/70 bg-[#f7f5ef]">
@@ -67,7 +83,7 @@ const languageNames = ["Español", "English", "Italiano", "中文"];
         <dl class="mt-4 space-y-3 text-slate-700">
           <div><dt class="font-semibold">{copy.address}</dt><dd>{entry.address}</dd></div>
           {entry.hours && <div><dt class="font-semibold">{copy.hours}</dt><dd>{entry.hours[i]}</dd></div>}
-          <div><dt class="font-semibold">{copy.fees}</dt><dd><a class="underline" href={entry.source}>{copy.source}</a></dd></div>
+          <div><dt class="font-semibold">{copy.fees}</dt><dd><a class="underline" href={entry.source}>{visitorSource}</a></dd></div>
         </dl>
       </section>
       <section class="max-w-3xl">
@@ -78,6 +94,12 @@ const languageNames = ["Español", "English", "Italiano", "中文"];
         <h2 class="text-2xl font-semibold text-slate-950">{copy.reviews}</h2>
         <a class="mt-3 inline-block underline" href={entry.map}>{copy.map}</a>
       </section>
+      {entry.slug === "algarrobo-abuelo" && <p class="text-sm text-slate-600">
+        <a class="underline" href="https://commons.wikimedia.org/wiki/File:Algarrobo_Abuelo_-_Merlo_(SL).JPG">Ojv · Wikimedia Commons</a>
+        {" · "}<a class="underline" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>{" · WebP"}
+      </p>}
+      {entry.imageSource && !["salto-del-tabaquillo", "algarrobo-abuelo"].includes(entry.slug) &&
+        <a class="inline-block text-sm text-slate-600 underline" href={entry.imageSource}>{photoLabel}</a>}
       {entry.slug === "salto-del-tabaquillo" && <p class="text-sm text-slate-600">
         <a class="underline" href="https://commons.wikimedia.org/wiki/File:Salto_del_Tabaquillo.jpg">Norberto Kolus · Wikimedia Commons</a>
         {" · "}<a class="underline" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>{" · WebP"}
@@ -90,14 +112,24 @@ const languageNames = ["Español", "English", "Italiano", "中文"];
     <section class="border-t border-stone-200/70 bg-[#f7f5ef]">
       <div class="mx-auto max-w-7xl px-5 py-12 lg:px-8">
         {entry && <h2 class="text-3xl font-semibold tracking-tight text-slate-950">{copy.directory}</h2>}
-        <div class="mt-5 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-          {nearby.filter((place) => place !== entry).map((place) => (
-            <a href={nearbyPath(locale, place.slug)} class="rounded-[1.75rem] border border-stone-200 bg-white/85 p-6 hover:border-slate-400">
-              {entry ? <h3 class="text-lg font-semibold text-slate-900">{place.name}</h3> : <h2 class="text-lg font-semibold text-slate-900">{place.name}</h2>}
-              <p class="mt-3 text-sm leading-7 text-slate-600">{place.summary[i]}</p>
-            </a>
-          ))}
-        </div>
+        {groups.map((group) => (
+          <div class="mt-8">
+            {entry
+              ? <h3 class="text-2xl font-semibold text-slate-950">{group.label}</h3>
+              : <h2 class="text-2xl font-semibold text-slate-950">{group.label}</h2>}
+            <div class="mt-5 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+              {group.places.map((place) => (
+                <a href={nearbyPath(locale, place.slug)} class="rounded-[1.75rem] border border-stone-200 bg-white/85 p-6 hover:border-slate-400">
+                  {entry
+                    ? <h4 class="text-lg font-semibold text-slate-900">{place.name}</h4>
+                    : <h3 class="text-lg font-semibold text-slate-900">{place.name}</h3>}
+                  <p class="mt-3 text-sm leading-7 text-slate-600">{place.summary[i]}</p>
+                </a>
+              ))}
+            </div>
+          </div>
+        ))}
+        {entry && <a class="mt-8 inline-block font-semibold underline" href={nearbyPath(locale)}>{allPlaces}</a>}
       </div>
     </section>
   </main>
