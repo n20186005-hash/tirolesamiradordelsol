@@ -1,0 +1,261 @@
+---
+import SerranoRoute from "./SerranoRoute.astro";
+import { getVisitPlan } from "../data/nearby-planning";
+import { getNearbyGuide } from "../data/nearby-guides";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { nearby, nearbyAlternates, nearbyLabels, nearbyLocales, nearbyPath, nearbyRoutes } from "../data/nearby";
+import { contentByLocale, localizedPath, type Locale } from "../data/site";
+import { legalContentByLocale, localizedLegalPath } from "../data/legal";
+
+interface Props { locale: Locale; slug?: string }
+const { locale, slug } = Astro.props;
+const entry = nearby.find((place) => place.slug === slug);
+const i = nearbyLocales.indexOf(locale);
+const copy = nearbyLabels[locale];
+const footer = contentByLocale[locale].footer;
+const legal = legalContentByLocale[locale].footerLinks;
+const canonical = nearbyPath(locale, slug);
+const origin = Astro.site!.origin;
+const title = entry?.name ?? copy.title;
+const province = entry?.province ?? "San Luis";
+const groups = nearbyRoutes
+  .filter((route) => !entry || route.places.includes(entry.slug))
+  .map((route) => ({
+    label: route.label[i],
+    places: nearby.filter((place) => place !== entry && route.places.includes(place.slug)),
+  }));
+const photoLabel = ["Fuente de la foto", "Photo source", "Fonte della foto", "实景照片来源"][i];
+const visitorSource = ["Información para la visita", "Visitor information", "Informazioni per la visita", "参观资料"][i];
+const allPlaces = ["Ver todos los lugares", "See all attractions", "Vedi tutte le attrazioni", "查看全部周边景点"][i];
+const directoryDescription = [
+  "Elegí lugares para visitar en Merlo y sus alrededores, desde el casco histórico hasta las sierras y los embalses.",
+  "Explore places to visit in and around Merlo, from the historic centre to the mountain ridge and reservoirs.",
+  "Scopri i luoghi da visitare a Merlo e dintorni, dal centro storico alle sierras e ai laghi artificiali.",
+  "按路线查找梅洛镇及周边景点，从历史街区到山脊观景点和水库。",
+][i];
+const guide = entry && getNearbyGuide(entry.slug);
+const plan = entry && getVisitPlan(entry.slug);
+const listedHours = plan?.hours?.[i] ?? entry?.hours?.[i];
+const visitSource = plan?.source ?? entry?.source;
+const regionIndex = entry ? nearbyRoutes.findIndex((group) => group.places.includes(entry.slug)) : -1;
+const lodging = [
+  ["Buscá alojamiento en el casco céntrico de Merlo si querés unir la capilla y los museos a pie.", "Stay near central Merlo to link the chapel and museums on foot.", "Alloggia nel centro di Merlo per collegare cappella e musei a piedi.", "想步行串联小堂与展馆，可住在梅洛老城或镇中心。"],
+  ["Piedra Blanca es una base práctica para repartir la ribera y los espacios culturales en dos paseos cortos.", "Piedra Blanca is a practical base for separate short visits to the stream and cultural sites.", "Piedra Blanca è una base pratica per due brevi visite al torrente e ai luoghi culturali.", "住白石区，可把溪边散步和文化场馆安排成两段短游。"],
+  ["Para salir temprano al Camino al Filo, alojate en Rincón del Este o cerca de Avenida de los Césares. Para servicios y comidas, elegí el centro de Merlo.", "Stay in Rincón del Este or near Avenida de los Césares for an early start on Camino al Filo. Choose central Merlo for meals and services.", "Per partire presto sul Camino al Filo alloggia a Rincón del Este o vicino ad Avenida de los Césares. Per pasti e servizi scegli il centro di Merlo.", "想早上走山脊公路，可住东林孔或塞萨雷斯大道附近；更看重餐饮服务可住梅洛镇中心。"],
+  ["Cerro de Oro sirve de base para repartir las visitas de día y una sesión nocturna del planetario.", "Cerro de Oro works as a base for daytime visits and an evening planetarium session.", "Cerro de Oro è una base per visite diurne e una sessione serale al planetario.", "白天在金山片区游览、晚上参加天文观测，住金山附近更方便。"],
+  ["Para encadenar paradas por Ruta 1, mirá alojamiento en Los Molles o Cortaderas. Si vas a acampar, consultá el camping de tu parada.", "For several Route 1 stops, look in Los Molles or Cortaderas. If camping, contact the campsite at your chosen stop.", "Per più tappe sulla Ruta 1 cerca alloggio a Los Molles o Cortaderas. Per il campeggio contatta la struttura scelta.", "沿 1 号省道连游，可考虑住洛斯莫列斯或科尔塔德拉斯；想露营则直接问计划停留的营区。"],
+  ["Para una salida por el valle elegí Santa Rosa del Conlara; para el lado cordobés, organizá la noche en Nono o cerca de Villa Dolores.", "Base yourself in Santa Rosa del Conlara for the valley or in Nono or near Villa Dolores for the Córdoba side.", "Usa Santa Rosa del Conlara per la valle oppure Nono o i dintorni di Villa Dolores per il versante di Córdoba.", "游孔拉拉河谷可住圣罗萨德尔孔拉拉，走科尔多瓦一侧则可住诺诺或多洛雷斯镇附近。"],
+][regionIndex]?.[i];
+const extra = [
+  { intro: "Explorá el lugar", advice: "Consejo para la visita", highlights: "Qué distingue al lugar", kind: "Tipo de atractivo", region: "Provincia y país", duration: "Tiempo que conviene reservar", minutes: "minutos", hours: "Horario y acceso", fees: "Entradas y gastos", notice: "Antes de salir", lodging: "Dónde alojarse", access: "Transporte y acceso", map: "Dirección y mapa", timingFaq: "¿Cuánto tiempo reservo en mi itinerario?", review: "Ver reseñas y calificación en Google Maps", current: "Información de acceso y tarifas", check: "Usalo como referencia para armar tu itinerario." },
+  { intro: "Explore the site", advice: "Visiting tip", highlights: "What to look for", kind: "Attraction type", region: "Province and country", duration: "Suggested time to allow", minutes: "minutes", hours: "Opening hours and access", fees: "Admission and costs", notice: "Before you go", lodging: "Where to stay", access: "Transport and access", map: "Address and map", timingFaq: "How much time should I set aside?", review: "See reviews and rating on Google Maps", current: "Access and pricing information", check: "Use this as a planning allowance." },
+  { intro: "Esplora il luogo", advice: "Consiglio per la visita", highlights: "Cosa osservare", kind: "Tipo di attrazione", region: "Provincia e paese", duration: "Tempo consigliato", minutes: "minuti", hours: "Orari e accesso", fees: "Ingresso e costi", notice: "Prima di partire", lodging: "Dove alloggiare", access: "Trasporti e accesso", map: "Indirizzo e mappa", timingFaq: "Quanto tempo conviene riservare?", review: "Recensioni e valutazione su Google Maps", current: "Informazioni su accesso e tariffe", check: "Usa questo intervallo per organizzare l’itinerario." },
+  { intro: "探索景点", advice: "游览建议", highlights: "值得留意的看点", kind: "景点类型", region: "省份与国家", duration: "建议预留时间", minutes: "分钟", hours: "开放时间与入场", fees: "门票与费用", notice: "游览须知", lodging: "住宿建议", access: "交通方式", map: "地址与地图", timingFaq: "行程里建议留多久？", review: "查看 Google 地图评分与评价", current: "查看入场与票价资料", check: "这是行程规划参考。" },
+][i];
+const country = ["Argentina", "Argentina", "Argentina", "阿根廷"][i];
+const mapAddress = entry && [entry.name, entry.address.replaceAll(" · ", ", "), province, "Argentina"].join(", ");
+const mapsSearch = (query: string) => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(query);
+const mapUrl = mapAddress && mapsSearch(mapAddress);
+const waterfallPin = mapsSearch("-32.338612,-64.942083");
+const directionsUrl = entry?.slug === "salto-del-tabaquillo" ? mapsSearch("Reserva Florofaunística, Rincón del Este, Villa de Merlo, San Luis, Argentina") : mapUrl;
+const nearbyStop = groups[0]?.places[0];
+const detail = [
+  { about: "Sobre", management: "Gestión y atención al visitante", managementLink: "Referencia de gestión y visita", plan: "Recorrido a pie y orientación", photo: "Dónde sacar fotos", faq: "Preguntas frecuentes", map: "Abrir en Google Maps", start: "Ubicá el comienzo del recorrido", after: "Otra parada en la zona", when: "¿Dónde consulto horarios y condiciones de entrada?", photoFaq: "¿Dónde puedo encuadrar una buena foto?", combine: "¿Con qué visita puedo combinar esta parada?", directions: "Mapa para llegar", location: "Mapa de la cascada" },
+  { about: "About", management: "Management and visitor information", managementLink: "Management and visitor source", plan: "Walking route and orientation", photo: "Photography spots", faq: "Frequently asked questions", map: "Open in Google Maps", start: "Find the start of the visit", after: "Another nearby stop", when: "Where can I check hours and admission details?", photoFaq: "Where should I stand for a photo?", combine: "What other stop can I combine with this visit?", directions: "Arrival map", location: "Waterfall location" },
+  { about: "Informazioni su", management: "Gestione e informazioni per i visitatori", managementLink: "Fonte sulla gestione e la visita", plan: "Percorso a piedi e orientamento", photo: "Punti da cui fotografare", faq: "Domande frequenti", map: "Apri in Google Maps", start: "Individua l’inizio della visita", after: "Un’altra tappa nei dintorni", when: "Dove posso consultare orari e condizioni d’ingresso?", photoFaq: "Da dove posso scattare una foto?", combine: "Quale tappa posso abbinare alla visita?", directions: "Mappa per arrivare", location: "Posizione della cascata" },
+  { about: "关于", management: "管理与访客接待", managementLink: "管理与参观资料", plan: "步行游览路线", photo: "拍照机位", faq: "常见问题", map: "在 Google 地图中打开", start: "找到游览起点", after: "同片区下一站", when: "在哪里查开放时间和入场安排？", photoFaq: "到哪里取景拍照？", combine: "可以和哪一处景点一起安排？", directions: "抵达地图", location: "瀑布位置" },
+][i];
+const schema = entry ? {
+  "@context": "https://schema.org",
+  "@type": "TouristAttraction",
+  "@id": origin + nearbyPath("es", slug) + "#attraction",
+  name: entry.name,
+  description: entry.summary[i],
+  image: new URL(entry.image, origin).href,
+  hasMap: mapUrl,
+  ...(entry.slug === "salto-del-tabaquillo" && { geo: { "@type": "GeoCoordinates", latitude: -32.338612, longitude: -64.942083 } }),
+  address: entry.address + `, ${province}, Argentina`,
+  url: origin + canonical,
+} : null;
+const languageNames = ["Español", "English", "Italiano", "中文"];
+---
+
+<BaseLayout locale={locale} title={entry ? `${title} | ${province}, Argentina` : title}
+  description={entry?.summary[i] ?? directoryDescription}
+  canonicalPath={canonical} alternateUrls={nearbyAlternates(origin, slug)} structuredData={schema}
+  socialImage={entry && { path: entry.image, alt: entry.name }}>
+  <header class="border-b border-stone-200/70 bg-[#f7f5ef]">
+    <nav aria-label={copy.languages} class="mx-auto flex max-w-7xl flex-wrap gap-x-5 gap-y-2 px-5 py-4 text-sm text-slate-700 lg:px-8">
+      <a href={localizedPath(locale)}>{copy.home}</a>
+      <a href={nearbyPath(locale)}>{copy.directory}</a>
+      {nearbyLocales.map((lang, index) => <a lang={lang === "zh" ? "zh-CN" : lang}
+        aria-current={lang === locale ? "page" : undefined} href={nearbyPath(lang, slug)}>{languageNames[index]}</a>)}
+    </nav>
+  </header>
+  <main>
+    <section class="bg-slate-900 text-white">
+      <div class:list={["mx-auto grid max-w-7xl items-center gap-8 px-5 py-12 lg:px-8", entry && "md:grid-cols-2"]}>
+        <div>
+          <h1 class="text-4xl font-semibold tracking-tight md:text-5xl">{title}</h1>
+          {entry && <>
+            <p class="mt-5 text-lg text-white/85">{entry.summary[i]}</p>
+            {listedHours && <p class="mt-3 text-sm text-white/85">{listedHours}</p>}
+            <a class="mt-3 block text-sm text-white underline" href={mapUrl}>{extra.review}</a>
+            <a href={directionsUrl} rel="noopener noreferrer" target="_blank"
+              class="mt-5 inline-block rounded-full bg-white px-5 py-3 text-sm font-semibold text-slate-950">{entry.name} · {detail.map}</a>
+          </>}
+        </div>
+        {entry && <img src={entry.image} alt={entry.name + " · " + entry.address} width="800" height="500" decoding="async"
+          class="aspect-[8/5] w-full rounded-[1.5rem] object-cover" />}
+      </div>
+    </section>
+    {entry && guide && plan && <div class="mx-auto max-w-7xl space-y-8 px-5 py-12 lg:px-8">
+      <section aria-labelledby="about-attraction" class="max-w-3xl rounded-[1.75rem] border border-stone-200 bg-[#f7f5ef] p-6">
+        <h2 id="about-attraction" class="text-3xl font-semibold tracking-tight text-slate-950">{detail.about} {entry.name}</h2>
+        <h3 class="mt-4 font-semibold text-slate-900">{detail.management}</h3>
+        <p class="mt-2 leading-7 text-slate-700">{guide.management[i]}</p>
+        <a class="mt-4 inline-block text-sm text-slate-600 underline" href={guide.managementSource ?? entry.source}>{detail.managementLink}</a>
+      </section>
+      <section class="max-w-3xl">
+        <h2 class="text-3xl font-semibold text-slate-950">{extra.intro}</h2>
+        <p class="mt-4 leading-7 text-slate-700">{entry.summary[i]}</p>
+        <h3 class="mt-5 text-lg font-semibold text-slate-950">{extra.advice}</h3>
+        <p class="mt-2 leading-7 text-slate-700">{plan.tip[i]}</p>
+      </section>
+      <section class="max-w-3xl rounded-[1.75rem] border border-stone-200 bg-white/85 p-6">
+        <h2 class="text-2xl font-semibold text-slate-950">{copy.facts}</h2>
+        <dl class="mt-4 space-y-3 text-slate-700">
+          <div><dt class="font-semibold">{copy.address}</dt><dd>{entry.address}</dd></div>
+          <div><dt class="font-semibold">{extra.kind}</dt><dd>{plan.type.name[i]}</dd></div>
+          <div><dt class="font-semibold">{extra.region}</dt><dd>{province}, {country}</dd></div>
+          <div><dt class="font-semibold">{extra.duration}</dt><dd>{plan.minutes} {extra.minutes}</dd></div>
+        </dl>
+      </section>
+      <section class="max-w-3xl">
+        <h2 class="text-2xl font-semibold text-slate-950">{extra.hours}</h2>
+        <p class="mt-3 leading-7 text-slate-700">{listedHours ?? plan.type.hours[i]}</p>
+        <a class="mt-2 inline-block underline" href={entry.slug === "museo-rocsen" ? "https://www.museorocsen.org/contacto" : visitSource}>{visitorSource}</a>
+      </section>
+      <section class="max-w-3xl">
+        <h2 class="text-2xl font-semibold text-slate-950">{extra.fees}</h2>
+        <p class="mt-3 leading-7 text-slate-700">{plan.fees?.[i] ?? plan.type.fees[i]}</p>
+        <a class="mt-2 inline-block underline" href={visitSource}>{extra.current}</a>
+      </section>
+      <section class="max-w-3xl">
+        <h2 class="text-2xl font-semibold text-slate-950">{extra.access}</h2>
+        <p class="mt-4 leading-7 text-slate-700">{entry.visit[i]}</p>
+        <dl class="mt-4 space-y-2">
+          <div><dt class="font-semibold">{detail.directions}</dt><dd><a class="underline" href={directionsUrl}>{entry.slug === "salto-del-tabaquillo" ? "Reserva Florofaunística" : entry.name}</a></dd></div>
+          {entry.slug === "salto-del-tabaquillo" && <div><dt class="font-semibold">{detail.location}</dt><dd><a class="underline" href={waterfallPin}>{entry.name}</a></dd></div>}
+        </dl>
+      </section>
+      <section class="max-w-3xl">
+        <h2 class="text-2xl font-semibold text-slate-950">{extra.highlights}</h2>
+        <p class="mt-4 leading-7 text-slate-700">{entry.about[i]}</p>
+      </section>
+      <section class="max-w-3xl">
+        <h2 class="text-2xl font-semibold text-slate-950">{detail.plan}</h2>
+        <ol class="mt-4 list-decimal space-y-3 pl-6 leading-7 text-slate-700">
+          <li>{detail.start} <a class="underline" href={directionsUrl}>{entry.slug === "salto-del-tabaquillo" ? "Reserva Florofaunística" : entry.address}</a>.</li>
+          <li>{guide.walk[i]}</li>
+          {nearbyStop && <li>{detail.after} <a class="underline" href={nearbyPath(locale, nearbyStop.slug)}>{nearbyStop.name}</a>.</li>}
+        </ol>
+      </section>
+      <section class="max-w-3xl">
+        <h2 class="text-2xl font-semibold text-slate-950">{extra.notice}</h2>
+        <p class="mt-4 leading-7 text-slate-700">{plan.type.notice[i]}</p>
+      </section>
+      <section class="max-w-3xl">
+        <h2 class="text-2xl font-semibold text-slate-950">{detail.photo}</h2>
+        <p class="mt-4 leading-7 text-slate-700">{guide.photo[i]}</p>
+      </section>
+      {lodging && <section class="max-w-3xl">
+        <h2 class="text-2xl font-semibold text-slate-950">{extra.lodging}</h2>
+        <p class="mt-4 leading-7 text-slate-700">{lodging}</p>
+      </section>}
+      <section class="max-w-3xl">
+        <h2 class="text-2xl font-semibold text-slate-950">{detail.faq}</h2>
+        <div class="mt-4 space-y-3">
+          <details class="rounded-2xl border border-stone-200 bg-white/85 p-4">
+            <summary class="cursor-pointer font-semibold">{detail.when}</summary>
+            {listedHours && <p class="mt-2">{listedHours}</p>}
+            <a class="mt-2 inline-block underline" href={visitSource}>{visitorSource}</a>
+          </details>
+          <details class="rounded-2xl border border-stone-200 bg-white/85 p-4">
+            <summary class="cursor-pointer font-semibold">{detail.photoFaq}</summary>
+            <p class="mt-2">{guide.photo[i]}</p>
+          </details>
+          <details class="rounded-2xl border border-stone-200 bg-white/85 p-4">
+            <summary class="cursor-pointer font-semibold">{extra.timingFaq}</summary>
+            <p class="mt-2">{plan.minutes} {extra.minutes}. {extra.check} {plan.tip[i]}</p>
+          </details>
+          <details class="rounded-2xl border border-stone-200 bg-white/85 p-4">
+            <summary class="cursor-pointer font-semibold">{plan.type.question[i]}</summary>
+            <p class="mt-2">{plan.type.answer[i]}</p>
+          </details>
+          {nearbyStop && <details class="rounded-2xl border border-stone-200 bg-white/85 p-4">
+            <summary class="cursor-pointer font-semibold">{detail.combine}</summary>
+            <p class="mt-2"><a class="underline" href={nearbyPath(locale, nearbyStop.slug)}>{nearbyStop.name}</a> · {nearbyStop.summary[i]}</p>
+          </details>}
+        </div>
+      </section>
+      <section class="max-w-3xl">
+        <h2 class="text-2xl font-semibold text-slate-950">{copy.reviews}</h2>
+        <a class="mt-3 inline-block underline" href={mapUrl}>{extra.review}</a>
+      </section>
+      <section class="max-w-3xl">
+        <h2 class="text-2xl font-semibold text-slate-950">{extra.map}</h2>
+        <p class="mt-3">{entry.address}, {province}, {country}</p>
+        <a class="mt-2 inline-block underline" href={directionsUrl}>{detail.directions} · {entry.slug === "salto-del-tabaquillo" ? "Reserva Florofaunística" : entry.name}</a>
+        {entry.slug === "salto-del-tabaquillo" && <a class="mt-2 block underline" href={waterfallPin}>{detail.location} · {entry.name}</a>}
+      </section>
+      {entry.slug === "algarrobo-abuelo" && <p class="text-sm text-slate-600">
+        <a class="underline" href="https://commons.wikimedia.org/wiki/File:Algarrobo_Abuelo_-_Merlo_(SL).JPG">Ojv · Wikimedia Commons</a>
+        {" · "}<a class="underline" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>{" · WebP"}
+      </p>}
+      {entry.imageSource && !["salto-del-tabaquillo", "algarrobo-abuelo"].includes(entry.slug) &&
+        <a class="inline-block text-sm text-slate-600 underline" href={entry.imageSource}>{photoLabel}</a>}
+      {entry.slug === "salto-del-tabaquillo" && <p class="text-sm text-slate-600">
+        <a class="underline" href="https://commons.wikimedia.org/wiki/File:Salto_del_Tabaquillo.jpg">Norberto Kolus · Wikimedia Commons</a>
+        {" · "}<a class="underline" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>{" · WebP"}
+      </p>}
+    </div>}
+    {(!entry || ["museo-kurteff", "reserva-florofaunistica", "mogote-bayo", "salto-del-tabaquillo", "filo-serrano"].includes(entry.slug)) && <SerranoRoute locale={locale} current={entry?.slug} />}
+    <section class="border-t border-stone-200/70 bg-[#f7f5ef]">
+      <div class="mx-auto max-w-7xl px-5 py-12 lg:px-8">
+        {entry && <h2 class="text-3xl font-semibold tracking-tight text-slate-950">{copy.directory}</h2>}
+        {groups.map((group) => (
+          <div class="mt-8">
+            {entry
+              ? <h3 class="text-2xl font-semibold text-slate-950">{group.label}</h3>
+              : <h2 class="text-2xl font-semibold text-slate-950">{group.label}</h2>}
+            <div class="mt-5 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+              {group.places.map((place) => (
+                <a href={nearbyPath(locale, place.slug)} class="rounded-[1.75rem] border border-stone-200 bg-white/85 p-6 hover:border-slate-400">
+                  {entry
+                    ? <h4 class="text-lg font-semibold text-slate-900">{place.name}</h4>
+                    : <h3 class="text-lg font-semibold text-slate-900">{place.name}</h3>}
+                  <p class="mt-3 text-sm leading-7 text-slate-600">{place.summary[i]}</p>
+                </a>
+              ))}
+            </div>
+          </div>
+        ))}
+        {entry && <a class="mt-8 inline-block font-semibold underline" href={nearbyPath(locale)}>{allPlaces}</a>}
+      </div>
+    </section>
+  </main>
+  <footer class="border-t border-stone-200/70 bg-[#f4f1e8]">
+    <div class="mx-auto flex max-w-7xl flex-wrap justify-between gap-8 px-5 py-10 text-sm leading-7 lg:px-8">
+      <div class="max-w-2xl">
+        <p class="font-semibold text-slate-900">{footer.copyright}</p>
+        <p class="mt-3 text-slate-600">{footer.disclaimer}</p>
+      </div>
+      <nav aria-label={copy.legal} class="flex flex-wrap gap-x-5 text-slate-600">
+        <a href={localizedLegalPath(locale, "privacy")}>{legal.privacy}</a>
+        <a href={localizedLegalPath(locale, "terms")}>{legal.terms}</a>
+        <a href={localizedLegalPath(locale, "cookies")}>{legal.cookies}</a>
+      </nav>
+    </div>
+  </footer>
+</BaseLayout>

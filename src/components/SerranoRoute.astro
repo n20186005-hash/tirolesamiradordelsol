@@ -1,0 +1,33 @@
+---
+import { nearby, nearbyLocales, nearbyPath } from "../data/nearby";
+import { localizedPath, type Locale } from "../data/site";
+
+interface Props { locale: Locale; current?: string }
+const { locale, current } = Astro.props;
+const i = nearbyLocales.indexOf(locale);
+const title = ["Ruta de Rincón del Este al Filo Serrano", "Rincón del Este to Filo Serrano", "Da Rincón del Este al Filo Serrano", "东林孔至山脊游览路线"][i];
+const steps = [
+  { slug: "museo-kurteff", text: ["Empezá en la Avenida de los Césares. Consultá el horario del museo antes de salir.", "Start on Avenida de los Césares. Check the museum’s hours before leaving.", "Parti da Avenida de los Césares. Controlla gli orari del museo prima di uscire.", "从 Avenida de los Césares 出发，先确认博物馆的开放时间。"] },
+  { slug: "reserva-florofaunistica", text: ["Seguí hacia Camino al Filo. El acceso a la reserva es el punto de encuentro para la caminata guiada.", "Continue toward Camino al Filo. Meet your hiking guide at the reserve entrance.", "Prosegui verso Camino al Filo. Incontra la guida all’ingresso della riserva.", "继续往 Camino al Filo 走，在保护区入口与徒步向导会合。"] },
+  { slug: "salto-del-tabaquillo", text: ["Tomá este desvío a pie con guía habilitado y regresá a la entrada antes de seguir en auto.", "Take this walking detour with a licensed guide, then return to the entrance to continue by car.", "Fai questa deviazione a piedi con una guida abilitata, poi torna all’ingresso per riprendere l’auto.", "这段岔路由持证向导带领步行，返回保护区入口后再继续自驾。"] },
+  { slug: "", text: ["Retomá la Ruta 5 y hacé una parada en el balcón del Mirador del Sol.", "Rejoin Route 5 and pause at the Mirador del Sol overlook.", "Riprendi la Ruta 5 e fermati al belvedere del Mirador del Sol.", "回到 5 号省道，在太阳观景台停留。"] },
+  { slug: "filo-serrano", text: ["Continuá por la misma ruta hasta la cresta. Dejá margen para el descenso.", "Follow the same road to the ridge and leave time for the drive down.", "Segui la stessa strada fino al crinale e calcola il tempo per la discesa.", "沿同一条公路继续到山脊，给下山留足时间。"] },
+].map((step) => ({
+  ...step,
+  name: nearby.find((place) => place.slug === step.slug)?.name ?? "Mirador del Sol",
+  href: step.slug ? nearbyPath(locale, step.slug) : localizedPath(locale),
+}));
+---
+<section id="ruta-serrana" class="mx-auto max-w-7xl px-5 py-10 lg:px-8">
+  <h2 class="text-2xl font-semibold text-slate-950">{title}</h2>
+  <ol class="mt-5 grid list-decimal gap-4 pl-6 text-slate-700 md:grid-cols-2">
+    {steps.map((step) => (
+      <li class="pr-4">
+        {step.slug === current
+          ? <strong aria-current="page">{step.name}</strong>
+          : <a class="font-semibold underline" href={step.href}>{step.name}</a>}
+        <p class="mt-1 leading-7">{step.text[i]}</p>
+      </li>
+    ))}
+  </ol>
+</section>
