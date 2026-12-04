@@ -1,0 +1,9 @@
+---
+import NearbyPage from "../../components/NearbyPage.astro";
+import { nearby } from "../../data/nearby";
+
+export function getStaticPaths() {
+  return [{ params: { slug: undefined } }, ...nearby.map(({ slug }) => ({ params: { slug } }))];
+}
+---
+<NearbyPage locale="es" slug={Astro.params.slug} />

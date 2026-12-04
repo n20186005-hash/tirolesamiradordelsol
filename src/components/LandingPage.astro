@@ -1,4 +1,5 @@
 ---
+import NearbyEntry from "./NearbyEntry.astro";
 import { alternateLinks, siteMeta, type Locale, type PageContent } from "../data/site";
 import { legalContentByLocale, localizedLegalPath } from "../data/legal";
 import { topicList } from "../data/topics";
@@ -231,6 +232,8 @@ const heroAltSuffix: Record<Locale, string> = {
         </section>
       )
     }
+
+    <NearbyEntry locale={locale} />
 
     <section id="overview" class="mx-auto max-w-7xl px-5 py-18 lg:px-8">
       <div class="grid gap-8 lg:grid-cols-[0.72fr_1.28fr]">

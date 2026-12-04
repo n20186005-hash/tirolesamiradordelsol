@@ -16,16 +16,17 @@ interface Props {
   structuredData?: Record<string, unknown> | null;
   faqGroups?: FaqGroup[];
   preloadImage?: string;
+  socialImage?: { path: string; alt: string };
   noindex?: boolean;
 }
 
-const { locale, title, description, canonicalPath: customCanonicalPath, alternateUrls, structuredData, faqGroups, preloadImage, noindex } = Astro.props;
+const { locale, title, description, canonicalPath: customCanonicalPath, alternateUrls, structuredData, faqGroups, preloadImage, socialImage, noindex } = Astro.props;
 const canonicalPath = customCanonicalPath ?? localizedPath(locale);
 const siteOrigin = Astro.site?.toString().replace(/\/$/, "") ?? `https://${siteMeta.domain}`;
 const canonicalUrl = `${siteOrigin}${canonicalPath}`;
 const attractionId = `${siteOrigin}/#attraction`;
 const heroImageUrl = `${siteOrigin}${siteMeta.heroImage}`;
-const ogImageUrl = `${siteOrigin}${siteMeta.ogImage}`;
+const ogImageUrl = new URL(socialImage?.path ?? siteMeta.ogImage, siteOrigin).href;
 const languageTag: Record<Locale, string> = {
   zh: "zh-CN",
   en: "en",
@@ -152,9 +153,9 @@ const finalAlternateUrls = baseAlternateUrls.some((item) => item.hreflang === "x
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:image" content={ogImageUrl} />
-    <meta property="og:image:alt" content={`${siteMeta.name} in ${siteMeta.city}`} />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={socialImage?.alt ?? `${siteMeta.name} in ${siteMeta.city}`} />
+    {!socialImage && <meta property="og:image:width" content="1200" />}
+    {!socialImage && <meta property="og:image:height" content="630" />}
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />

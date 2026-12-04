@@ -1,0 +1,108 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { nearby, nearbyAlternates, nearbyLabels, nearbyLocales, nearbyPath } from "../data/nearby";
+import { contentByLocale, localizedPath, type Locale } from "../data/site";
+import { legalContentByLocale, localizedLegalPath } from "../data/legal";
+
+interface Props { locale: Locale; slug?: string }
+const { locale, slug } = Astro.props;
+const entry = nearby.find((place) => place.slug === slug);
+const i = nearbyLocales.indexOf(locale);
+const copy = nearbyLabels[locale];
+const footer = contentByLocale[locale].footer;
+const legal = legalContentByLocale[locale].footerLinks;
+const canonical = nearbyPath(locale, slug);
+const origin = Astro.site!.origin;
+const title = entry?.name ?? copy.title;
+const schema = entry ? {
+  "@context": "https://schema.org",
+  "@type": "TouristAttraction",
+  "@id": origin + nearbyPath("es", slug) + "#attraction",
+  name: entry.name,
+  description: entry.summary[i],
+  image: new URL(entry.image, origin).href,
+  hasMap: entry.map,
+  address: entry.address + ", San Luis, Argentina",
+  url: origin + canonical,
+} : null;
+const languageNames = ["Español", "English", "Italiano", "中文"];
+---
+
+<BaseLayout locale={locale} title={entry ? `${title} | Villa de Merlo, San Luis` : title}
+  description={entry?.summary[i] ?? nearby.map((place) => place.name).slice(0, 3).join(" · ")}
+  canonicalPath={canonical} alternateUrls={nearbyAlternates(origin, slug)} structuredData={schema}
+  socialImage={entry && { path: entry.image, alt: entry.name }}>
+  <header class="border-b border-stone-200/70 bg-[#f7f5ef]">
+    <nav aria-label={copy.languages} class="mx-auto flex max-w-7xl flex-wrap gap-x-5 gap-y-2 px-5 py-4 text-sm text-slate-700 lg:px-8">
+      <a href={localizedPath(locale)}>{copy.home}</a>
+      <a href={nearbyPath(locale)}>{copy.directory}</a>
+      {nearbyLocales.map((lang, index) => <a lang={lang === "zh" ? "zh-CN" : lang}
+        aria-current={lang === locale ? "page" : undefined} href={nearbyPath(lang, slug)}>{languageNames[index]}</a>)}
+    </nav>
+  </header>
+  <main>
+    <section class="bg-slate-900 text-white">
+      <div class:list={["mx-auto grid max-w-7xl items-center gap-8 px-5 py-12 lg:px-8", entry && "md:grid-cols-2"]}>
+        <div>
+          <h1 class="text-4xl font-semibold tracking-tight md:text-5xl">{title}</h1>
+          {entry && <>
+            <p class="mt-5 text-lg text-white/85">{entry.summary[i]}</p>
+            {entry.hours && <p class="mt-3 text-sm text-white/85">{entry.hours[i]}</p>}
+            <a href={entry.map} rel="noopener noreferrer" target="_blank"
+              class="mt-5 inline-block rounded-full bg-white px-5 py-3 text-sm font-semibold text-slate-950">{copy.map}</a>
+          </>}
+        </div>
+        {entry && <img src={entry.image} alt={entry.name + " · " + entry.address} width="800" height="500" decoding="async"
+          class="aspect-[8/5] w-full rounded-[1.5rem] object-cover" />}
+      </div>
+    </section>
+    {entry && <div class="mx-auto max-w-7xl space-y-8 px-5 py-12 lg:px-8">
+      <section class="max-w-3xl">
+        <h2 class="text-3xl font-semibold tracking-tight text-slate-950">{copy.about}</h2>
+        <p class="mt-4 leading-7 text-slate-700">{entry.about[i]}</p>
+      </section>
+      <section class="max-w-3xl rounded-[1.75rem] border border-stone-200 bg-white/85 p-6">
+        <h2 class="text-2xl font-semibold text-slate-950">{copy.facts}</h2>
+        <dl class="mt-4 space-y-3 text-slate-700">
+          <div><dt class="font-semibold">{copy.address}</dt><dd>{entry.address}</dd></div>
+          {entry.hours && <div><dt class="font-semibold">{copy.hours}</dt><dd>{entry.hours[i]}</dd></div>}
+          <div><dt class="font-semibold">{copy.fees}</dt><dd><a class="underline" href={entry.source}>{copy.source}</a></dd></div>
+        </dl>
+      </section>
+      <section class="max-w-3xl">
+        <h2 class="text-2xl font-semibold text-slate-950">{copy.access}</h2>
+        <p class="mt-4 leading-7 text-slate-700">{entry.visit[i]}</p>
+      </section>
+      <section class="max-w-3xl">
+        <h2 class="text-2xl font-semibold text-slate-950">{copy.reviews}</h2>
+        <a class="mt-3 inline-block underline" href={entry.map}>{copy.map}</a>
+      </section>
+    </div>}
+    <section class="border-t border-stone-200/70 bg-[#f7f5ef]">
+      <div class="mx-auto max-w-7xl px-5 py-12 lg:px-8">
+        {entry && <h2 class="text-3xl font-semibold tracking-tight text-slate-950">{copy.directory}</h2>}
+        <div class="mt-5 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          {nearby.filter((place) => place !== entry).map((place) => (
+            <a href={nearbyPath(locale, place.slug)} class="rounded-[1.75rem] border border-stone-200 bg-white/85 p-6 hover:border-slate-400">
+              {entry ? <h3 class="text-lg font-semibold text-slate-900">{place.name}</h3> : <h2 class="text-lg font-semibold text-slate-900">{place.name}</h2>}
+              <p class="mt-3 text-sm leading-7 text-slate-600">{place.summary[i]}</p>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="border-t border-stone-200/70 bg-[#f4f1e8]">
+    <div class="mx-auto flex max-w-7xl flex-wrap justify-between gap-8 px-5 py-10 text-sm leading-7 lg:px-8">
+      <div class="max-w-2xl">
+        <p class="font-semibold text-slate-900">{footer.copyright}</p>
+        <p class="mt-3 text-slate-600">{footer.disclaimer}</p>
+      </div>
+      <nav aria-label={copy.legal} class="flex flex-wrap gap-x-5 text-slate-600">
+        <a href={localizedLegalPath(locale, "privacy")}>{legal.privacy}</a>
+        <a href={localizedLegalPath(locale, "terms")}>{legal.terms}</a>
+        <a href={localizedLegalPath(locale, "cookies")}>{legal.cookies}</a>
+      </nav>
+    </div>
+  </footer>
+</BaseLayout>
