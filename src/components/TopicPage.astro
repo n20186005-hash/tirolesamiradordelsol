@@ -1,4 +1,5 @@
 ---
+import SerranoRoute from "./SerranoRoute.astro";
 import NearbyEntry from "./NearbyEntry.astro";
 import { contentByLocale, siteMeta, type Locale } from "../data/site";
 import { legalContentByLocale, localizedLegalPath } from "../data/legal";
@@ -222,6 +223,7 @@ const breadcrumbTrail = [siteMeta.name, topic.hero.headline];
 </section>
 
 
+{topic.slug === "que-hacer-en-merlo" && <SerranoRoute locale={locale} />}
 <NearbyEntry locale={locale} />
 
 <footer class="border-t border-stone-200/70 bg-[#f4f1e8]">

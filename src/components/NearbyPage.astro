@@ -1,4 +1,5 @@
 ---
+import SerranoRoute from "./SerranoRoute.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { nearby, nearbyAlternates, nearbyLabels, nearbyLocales, nearbyPath } from "../data/nearby";
 import { contentByLocale, localizedPath, type Locale } from "../data/site";
@@ -77,7 +78,15 @@ const languageNames = ["Español", "English", "Italiano", "中文"];
         <h2 class="text-2xl font-semibold text-slate-950">{copy.reviews}</h2>
         <a class="mt-3 inline-block underline" href={entry.map}>{copy.map}</a>
       </section>
+      {entry.slug === "salto-del-tabaquillo" && <p class="text-sm text-slate-600">
+        <a class="underline" href="https://commons.wikimedia.org/wiki/File:Salto_del_Tabaquillo.jpg">Norberto Kolus · Wikimedia Commons</a>
+        {" · "}<a class="underline" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>{" · WebP"}
+      </p>}
+      {entry.slug === "salto-del-tabaquillo" && <a class="inline-block underline" href={nearby.find((place) => place.slug === "reserva-florofaunistica")?.map}>
+        {["Mapa del punto de encuentro", "Meeting point map", "Mappa del punto d’incontro", "查看向导会合地点"][i]}
+      </a>}
     </div>}
+    {(!entry || ["museo-kurteff", "reserva-florofaunistica", "mogote-bayo", "salto-del-tabaquillo", "filo-serrano"].includes(entry.slug)) && <SerranoRoute locale={locale} current={entry?.slug} />}
     <section class="border-t border-stone-200/70 bg-[#f7f5ef]">
       <div class="mx-auto max-w-7xl px-5 py-12 lg:px-8">
         {entry && <h2 class="text-3xl font-semibold tracking-tight text-slate-950">{copy.directory}</h2>}

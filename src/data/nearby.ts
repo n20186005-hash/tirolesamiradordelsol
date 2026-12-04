@@ -203,6 +203,87 @@ export const nearby: Attraction[] = [
       "Da lunedì a venerdì, 8:00–20:00, secondo il Comune.",
       "市政府公布的开放时间为周一至周五 8:00–20:00。"
     ]
+  },
+  {
+    "slug": "museo-kurteff",
+    "name": "Museo Kurteff",
+    "address": "Av. de los Césares 2370 · Rincón del Este",
+    "source": "https://www.museokurteff.org.ar/",
+    "imageSource": "https://www.museokurteff.org.ar/img/el-maestro-senala-el-camino-lo-demas-depende-de-nosotros_jorgekurteff.jpg",
+    "image": "/images/nearby/museo-kurteff.webp",
+    "map": "https://www.google.com/maps/search/?api=1&query=Museo%20Kurteff%20Av.%20de%20los%20C%C3%A9sares%202370%20%C2%B7%20Rinc%C3%B3n%20del%20Este%2C%20Villa%20de%20Merlo%2C%20San%20Luis%2C%20Argentina",
+    "summary": [
+      "Esculturas en metal de Jorge Kurteff, al pie de las sierras.",
+      "Metal sculptures by Jorge Kurteff at the foot of the hills.",
+      "Sculture in metallo di Jorge Kurteff ai piedi delle sierras.",
+      "在梅洛山脚看豪尔赫·库尔特夫的金属雕塑。"
+    ],
+    "about": [
+      "El museo reúne la obra del escultor búlgaro Jorge Kurteff. Fijate en cómo las superficies de cobre y bronce reflejan la luz y en las piezas realizadas con metal recuperado de la Segunda Guerra Mundial.",
+      "The museum brings together the work of Bulgarian sculptor Jorge Kurteff. Notice how copper and bronze surfaces catch the light, and look for pieces made from metal salvaged from the Second World War.",
+      "Il museo raccoglie le opere dello scultore bulgaro Jorge Kurteff. Osserva come rame e bronzo riflettono la luce e cerca le opere realizzate con metallo recuperato dalla seconda guerra mondiale.",
+      "馆内集中展出保加利亚雕塑家豪尔赫·库尔特夫的作品。留意铜和青铜表面如何反射光线，也可找找用二战回收金属创作的作品。"
+    ],
+    "visit": [
+      "Desde el centro seguí la avenida de los Césares hasta el número 2370. El museo también indica acceso en transporte público local. Consultá al museo al +54 2656 478600 por el horario y la entrada del día; después, seguí hacia las reservas de Rincón del Este.",
+      "From downtown, follow Avenida de los Césares to number 2370. The museum also lists local public transport as an option. Call +54 2656 478600 for that day’s hours and admission before continuing toward the Rincón del Este reserves.",
+      "Dal centro segui Avenida de los Césares fino al numero 2370. Il museo indica anche l’accesso con i mezzi pubblici locali. Chiama il +54 2656 478600 per orari e biglietti del giorno, poi prosegui verso le riserve di Rincón del Este.",
+      "从镇中心沿 Avenida de los Césares 到 2370 号。馆方也提供当地公共交通到达指引。可拨 +54 2656 478600 查询当日开放和门票，再继续前往东林孔的保护区。"
+    ]
+  },
+  {
+    "slug": "salto-del-tabaquillo",
+    "name": "Salto del Tabaquillo",
+    "address": "Reserva Florofaunística · Rincón del Este",
+    "source": "https://villademerlotur.com/areas-protegidas/",
+    "imageSource": "https://upload.wikimedia.org/wikipedia/commons/a/ac/Salto_del_Tabaquillo.jpg",
+    "image": "/images/nearby/salto-del-tabaquillo.webp",
+    "map": "https://www.google.com/maps/search/?api=1&query=Salto%20del%20Tabaquillo%20-32.338612%2C-64.942083%2C%20Villa%20de%20Merlo%2C%20San%20Luis%2C%20Argentina",
+    "summary": [
+      "Una cascada de unos 17 metros en una quebrada de los Comechingones.",
+      "A waterfall of about 17 metres in a ravine in the Comechingones range.",
+      "Una cascata di circa 17 metri in una gola delle Comechingones.",
+      "科梅钦贡山脉峡谷中一座约 17 米高的瀑布。"
+    ],
+    "about": [
+      "La caminata parte de la reserva municipal. Turismo de Villa de Merlo indica que se realiza con guía habilitado. El atractivo de la llegada es el contraste entre el salto vertical, las paredes rocosas y la vegetación de la quebrada.",
+      "The hike starts in the municipal reserve. Villa de Merlo Tourism requires a licensed guide for this outing. At the waterfall, look for the contrast between the vertical drop, the rock walls and the ravine vegetation.",
+      "L’escursione parte dalla riserva comunale. L’ente turistico di Villa de Merlo indica di affidarsi a una guida abilitata. All’arrivo osserva il contrasto tra il salto verticale, le pareti rocciose e la vegetazione della gola.",
+      "徒步从市立保护区出发。梅洛旅游部门要求由持证向导带领。到达后可观察垂直水帘、岩壁与峡谷植被之间的对比。"
+    ],
+    "visit": [
+      "Navegá hasta el ingreso de la Reserva Florofaunística para encontrarte con el guía. Acordá con él el horario de salida, la tarifa y el regreso según el estado del arroyo. Pedile que te señale un punto firme para encuadrar la caída completa.",
+      "Navigate to the Reserva Florofaunística entrance to meet your guide. Agree on the departure time, fee and return plan based on stream conditions. Ask the guide for a stable spot to frame the full drop.",
+      "Raggiungi l’ingresso della Reserva Florofaunística per incontrare la guida. Concorda partenza, tariffa e rientro in base alle condizioni del torrente. Chiedi alla guida un punto stabile da cui inquadrare l’intera cascata.",
+      "导航到 Reserva Florofaunística 入口与向导会合，根据溪流水况确认出发时间、费用和返程安排。想拍完整瀑布，可请向导指出稳固的机位。"
+    ]
+  },
+  {
+    "slug": "filo-serrano",
+    "name": "Mirador Filo Serrano",
+    "address": "Ruta Provincial 5 · Camino al Filo",
+    "source": "https://visitarsanluis.com/blog/post/7-miradores-que-no-te-podes-perder-en-merlo-san-luis",
+    "imageSource": "https://visitarsanluis.com/storage/app/uploads/public/622/228/9ec/6222289ec6ec6620289444.jpg",
+    "image": "/images/nearby/filo-serrano.webp",
+    "map": "https://www.google.com/maps/search/?api=1&query=Mirador%20Filo%20Serrano%20Ruta%20Provincial%205%20%C2%B7%20Camino%20al%20Filo%2C%20Villa%20de%20Merlo%2C%20San%20Luis%2C%20Argentina",
+    "summary": [
+      "El mirador de la cresta, por encima del Mirador del Sol, a unos 2.200 metros.",
+      "The ridge viewpoint above Mirador del Sol, at roughly 2,200 metres.",
+      "Il belvedere sul crinale sopra il Mirador del Sol, a circa 2.200 metri.",
+      "位于太阳观景台上方、海拔约 2,200 米的山脊观景点。"
+    ],
+    "about": [
+      "El Filo corona el circuito serrano que difunde la Secretaría de Turismo de Villa de Merlo. Desde la cresta se abre la visual hacia el valle del Conlara y, con buena visibilidad, hacia los valles cordobeses. El complejo Mirador de los Cóndores queda más adelante.",
+      "The ridge caps the mountain circuit described by Villa de Merlo Tourism. From the crest, look across the Conlara Valley and, in clear conditions, toward the valleys in Córdoba. The Mirador de los Cóndores complex lies farther along.",
+      "Il crinale conclude il circuito montano presentato dall’ente turistico di Villa de Merlo. Da qui si vede la valle del Conlara e, con buona visibilità, le valli di Córdoba. Il complesso Mirador de los Cóndores si trova più avanti.",
+      "山脊是梅洛旅游部门推荐的山地线路高点。站在这里可眺望孔拉拉河谷，能见度好时可望向科尔多瓦省一侧的河谷。神鹰观景区还在前方。"
+    ],
+    "visit": [
+      "Después del Mirador del Sol, seguí en auto por la Ruta Provincial 5 hasta la cresta. Usá los apartaderos habilitados, llevá abrigo y encuadrá las líneas de las sierras desde el mirador. Reservá tiempo para bajar antes de que oscurezca.",
+      "After Mirador del Sol, continue by car on Provincial Route 5 to the ridge. Use designated pull-offs, bring a warm layer and photograph the mountain ridgelines from the viewpoint. Allow time to descend before dark.",
+      "Dopo il Mirador del Sol prosegui in auto sulla Ruta Provincial 5 fino al crinale. Usa le piazzole autorizzate, porta un indumento caldo e fotografa il profilo delle montagne dal belvedere. Calcola il tempo per scendere prima del buio.",
+      "从太阳观景台继续驾车沿 5 号省道上到山脊。到指定停车处再下车，带件保暖衣物，从观景点拍摄层叠山线，并预留天黑前下山的时间。"
+    ]
   }
 ];
 
