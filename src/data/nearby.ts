@@ -373,9 +373,9 @@ export const nearby: Attraction[] = [
   {
     "slug": "algarrobo-abuelo",
     "name": "Algarrobo Abuelo",
-    "address": "Piedra Blanca Abajo · Villa de Merlo",
+    "address": "Av. Fermín Romero y Catedral de los Pájaros · Piedra Blanca Abajo, Villa de Merlo",
     "province": "San Luis",
-    "source": "https://villademerlo.tur.ar/circuitos/",
+    "source": "https://agenciasanluis.com/2026/11/02/1227358-el-algarrobo-abuelo-recibe-visitas-todos-los-dias-con-entrada-libre-y-gratuita/",
     "imageSource": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Algarrobo_Abuelo_-_Merlo_%28SL%29.JPG/500px-Algarrobo_Abuelo_-_Merlo_%28SL%29.JPG",
     "image": "/images/nearby/algarrobo-abuelo.webp",
     "map": "https://www.google.com/maps/search/?api=1&query=Algarrobo%20Abuelo%2C%20Piedra%20Blanca%20Abajo%2C%20Villa%20de%20Merlo%2C%20San%20Luis%2C%20Argentina",
@@ -399,10 +399,11 @@ export const nearby: Attraction[] = [
     ],
     "imageCredit": {
       "label": "Ojv · Wikimedia Commons · WebP",
-      "source": "https://commons.wikimedia.org/wiki/File:Algarrobo_Abuelo_-_Merlo_(SL).JPG",
+      "source": "https://agenciasanluis.com/2026/11/02/1227358-el-algarrobo-abuelo-recibe-visitas-todos-los-dias-con-entrada-libre-y-gratuita/",
       "license": "CC BY-SA 4.0",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
-    }
+    },
+    "hours": ["Todos los días, 9:00–19:00.", "Daily, 9:00–19:00.", "Tutti i giorni, 9:00–19:00.", "每天 9:00–19:00。"]
   },
   {
     "slug": "mirador-tala-caido",
