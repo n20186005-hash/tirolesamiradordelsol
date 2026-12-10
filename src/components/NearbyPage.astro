@@ -1,5 +1,6 @@
 ---
 import { getNearbyRating } from "../data/nearby-ratings";
+import { heritageVisits } from "../data/merlo-heritage";
 import SerranoRoute from "./SerranoRoute.astro";
 import { getVisitPlan } from "../data/nearby-planning";
 import { getNearbyGuide } from "../data/nearby-guides";
@@ -37,6 +38,7 @@ const directoryDescription = [
   "Scopri i luoghi da visitare a Merlo e dintorni, dal centro storico alle sierras e ai laghi artificiali.",
   "按路线查找梅洛镇及周边景点，从历史街区到山脊观景点和水库。",
 ][i];
+const heritage = entry && heritageVisits[entry.slug];
 const guide = entry && getNearbyGuide(entry.slug);
 const plan = entry && getVisitPlan(entry.slug);
 const listedHours = plan?.hours?.[i] ?? entry?.hours?.[i];
@@ -59,7 +61,7 @@ const extra = [
 const country = ["Argentina", "Argentina", "Argentina", "阿根廷"][i];
 const mapAddress = entry && [entry.name, entry.address.replaceAll(" · ", ", "), province, "Argentina"].join(", ");
 const mapsSearch = (query: string) => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(query);
-const mapUrl = mapAddress && mapsSearch(mapAddress);
+const mapUrl = heritage ? entry?.map : mapAddress && mapsSearch(mapAddress);
 const waterfallPin = mapsSearch("-32.338612,-64.942083");
 const directionsUrl = entry?.slug === "salto-del-tabaquillo" ? mapsSearch("Reserva Florofaunística, Rincón del Este, Villa de Merlo, San Luis, Argentina") : mapUrl;
 const nearbyStop = groups[0]?.places[0];
@@ -119,6 +121,7 @@ const languageNames = ["Español", "English", "Italiano", "中文"];
         <h3 class="mt-4 font-semibold text-slate-900">{detail.management}</h3>
         <p class="mt-2 leading-7 text-slate-700">{guide.management[i]}</p>
         <a class="mt-4 inline-block text-sm text-slate-600 underline" href={guide.managementSource ?? entry.source}>{detail.managementLink}</a>
+        {heritage && <p class="mt-3 leading-7 text-slate-700">{entry.about[i]}</p>}
       </section>
       <section class="max-w-3xl">
         <h2 class="text-3xl font-semibold text-slate-950">{extra.intro}</h2>
@@ -155,13 +158,14 @@ const languageNames = ["Español", "English", "Italiano", "中文"];
       </section>
       <section class="max-w-3xl">
         <h2 class="text-2xl font-semibold text-slate-950">{extra.highlights}</h2>
-        <p class="mt-4 leading-7 text-slate-700">{entry.about[i]}</p>
+        <p class="mt-4 leading-7 text-slate-700">{heritage?.detail[i] ?? entry.about[i]}</p>
       </section>
       <section class="max-w-3xl">
         <h2 class="text-2xl font-semibold text-slate-950">{detail.plan}</h2>
         <ol class="mt-4 list-decimal space-y-3 pl-6 leading-7 text-slate-700">
           <li>{detail.start} <a class="underline" href={directionsUrl}>{entry.slug === "salto-del-tabaquillo" ? "Reserva Florofaunística" : entry.address}</a>.</li>
           <li>{guide.walk[i]}</li>
+          {heritage && <li>{heritage.route[i]}</li>}
           {nearbyStop && <li>{detail.after} <a class="underline" href={nearbyPath(locale, nearbyStop.slug)}>{nearbyStop.name}</a>.</li>}
         </ol>
       </section>
@@ -194,8 +198,8 @@ const languageNames = ["Español", "English", "Italiano", "中文"];
             <p class="mt-2">{plan.minutes} {extra.minutes}. {extra.check} {plan.tip[i]}</p>
           </details>
           <details class="rounded-2xl border border-stone-200 bg-white/85 p-4">
-            <summary class="cursor-pointer font-semibold">{plan.type.question[i]}</summary>
-            <p class="mt-2">{plan.type.answer[i]}</p>
+            <summary class="cursor-pointer font-semibold">{heritage?.question[i] ?? plan.type.question[i]}</summary>
+            <p class="mt-2">{heritage?.answer[i] ?? plan.type.answer[i]}</p>
           </details>
           {nearbyStop && <details class="rounded-2xl border border-stone-200 bg-white/85 p-4">
             <summary class="cursor-pointer font-semibold">{detail.combine}</summary>
