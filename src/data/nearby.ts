@@ -26,6 +26,87 @@ export const nearbyAlternates = (origin: string, slug?: string) => [
 
 export const nearby: Attraction[] = [
   {
+    "slug": "plaza-sobremonte",
+    "name": "Plaza Fundacional Marqués de Sobremonte",
+    "address": "Calle Juan de Videla · Centro histórico · Villa de Merlo",
+    "image": "/images/nearby/merlo-plaza.webp",
+    "imageSource": "https://reportesanluis.com.ar/wp-content/uploads/2024/08/WhatsApp-Image-2024-08-29-at-11.28.50.jpeg",
+    "map": "https://www.google.com/maps/search/?api=1&query=Plaza%20Fundacional%20Marqu%C3%A9s%20de%20Sobremonte%2C%20Calle%20Juan%20de%20Videla%20%C2%B7%20Centro%20hist%C3%B3rico%20%C2%B7%20Villa%20de%20Merlo%2C%20San%20Luis%2C%20Argentina",
+    "source": "https://villademerlo.tur.ar/wp-content/uploads/2025/10/Manual-de-bases-VDM-2025.pdf#page=41",
+    "summary": [
+      "La plaza fundacional frente a la capilla histórica de Merlo.",
+      "Merlo’s founding square faces the historic chapel.",
+      "La piazza della fondazione si affaccia sulla cappella storica di Merlo.",
+      "梅洛建镇广场，与玫瑰圣母历史小堂相对。"
+    ],
+    "about": [
+      "La reforma de 2024 renovó el alumbrado y agregó rampas y bancos al espacio de las fiestas patronales y el carnaval.",
+      "The 2024 renovation renewed the lighting and added ramps and benches to the square that hosts patron saint festivities and carnival.",
+      "Nel 2024 sono stati rinnovati i lampioni e aggiunti rampe e panchine alla piazza delle feste patronali e del carnevale.",
+      "这里举办主保圣人庆典和嘉年华，2024 年整修更新了照明，增设坡道和长椅。"
+    ],
+    "visit": [
+      "Entrá a pie por Juan de Videla. Recorré el paseo central y salí hacia la capilla por el lado de Presbítero Becerra.",
+      "Enter on foot from Juan de Videla. Follow the central path and leave toward the chapel on the Presbítero Becerra side.",
+      "Entra a piedi da Juan de Videla. Percorri il viale centrale e raggiungi la cappella dal lato di Presbítero Becerra.",
+      "从胡安·德维德拉街步行进入，走过中央步道，再从贝塞拉神父街一侧前往小堂。"
+    ]
+  },
+  {
+    "slug": "biblioteca-lugones",
+    "name": "Biblioteca Popular Leopoldo Lugones",
+    "address": "Avenida de los Incas 2503 · Piedra Blanca Arriba · Villa de Merlo",
+    "image": "/images/nearby/merlo-lugones.webp",
+    "imageSource": "https://visitarsanluis.com/localidad/villa-de-merlo/biblioteca-popular-leopoldo-lugones",
+    "map": "https://www.google.com/maps/search/?api=1&query=Biblioteca%20Popular%20Leopoldo%20Lugones%2C%20Avenida%20de%20los%20Incas%202503%20%C2%B7%20Piedra%20Blanca%20Arriba%20%C2%B7%20Villa%20de%20Merlo%2C%20San%20Luis%2C%20Argentina",
+    "source": "https://biblioteca-lugones-piedra-blanca.webnode.es/contactanos/",
+    "summary": [
+      "Una biblioteca popular en una antigua casa de adobe de Piedra Blanca.",
+      "A community library in an old adobe house in Piedra Blanca.",
+      "Una biblioteca popolare in un’antica casa di adobe a Piedra Blanca.",
+      "梅洛白石上区一座设在土坯老屋里的民众图书馆。"
+    ],
+    "about": [
+      "La casa de 1840 almacenaba harina del molino cercano. La biblioteca abrió en 1995 y conserva el techo de cañas sostenido por vigas de algarrobo.",
+      "The 1840 house stored flour for the nearby mill. The library opened in 1995 and retains its cane roof and carob-wood beams.",
+      "La casa del 1840 custodiva la farina del mulino vicino. La biblioteca ha aperto nel 1995 e conserva il tetto di canne e le travi di carrubo.",
+      "1840 年建成的土坯屋曾为附近磨坊存放面粉。图书馆于 1995 年开放，屋顶仍可见芦苇和角豆木梁。"
+    ],
+    "visit": [
+      "Buscá la casa rosada en Avenida de los Incas 2503, frente a la capilla. Visitá primero la biblioteca si está abierta y seguí a pie hacia El Viejo Molino.",
+      "Find the pink house at Avenida de los Incas 2503, opposite the chapel. Visit the library first if it is open, then walk to El Viejo Molino.",
+      "Cerca la casa rosa al 2503 di Avenida de los Incas, di fronte alla cappella. Visita prima la biblioteca se è aperta, poi prosegui a piedi verso El Viejo Molino.",
+      "在印加大道 2503 号找小堂对面的粉色老屋。开放时先参观图书馆，再步行前往旧磨坊保护区。"
+    ]
+  },
+  {
+    "slug": "capilla-fatima",
+    "name": "Capilla Nuestra Señora de Fátima",
+    "address": "Avenida de los Incas · frente a Biblioteca Lugones · Piedra Blanca Arriba · Villa de Merlo",
+    "image": "/images/nearby/merlo-fatima.webp",
+    "imageSource": "https://tripin.travel/iglesias-capillas-merlo/",
+    "map": "https://www.google.com/maps/search/?api=1&query=Capilla%20Nuestra%20Se%C3%B1ora%20de%20F%C3%A1tima%2C%20Avenida%20de%20los%20Incas%20%C2%B7%20frente%20a%20Biblioteca%20Lugones%20%C2%B7%20Piedra%20Blanca%20Arriba%20%C2%B7%20Villa%20de%20Merlo%2C%20San%20Luis%2C%20Argentina",
+    "source": "https://villademerlo.tur.ar/experiencias-de-fe/",
+    "summary": [
+      "Una capilla de barrio frente a la Biblioteca Lugones, en Piedra Blanca Arriba.",
+      "A neighbourhood chapel opposite Biblioteca Lugones in Piedra Blanca Arriba.",
+      "Una cappella di quartiere di fronte alla Biblioteca Lugones, a Piedra Blanca Arriba.",
+      "梅洛白石上区卢戈内斯图书馆对面的法蒂玛圣母小堂。"
+    ],
+    "about": [
+      "El proyecto vecinal comenzó en 1945. La imagen de Fátima llegó en 1972 y la reforma de 1992–1993 dio al edificio sus líneas coloniales.",
+      "The neighbourhood project began in 1945. The image of Our Lady of Fátima arrived in 1972, and the 1992–93 renovation gave the building its colonial lines.",
+      "Il progetto dei residenti iniziò nel 1945. L’immagine della Madonna di Fatima arrivò nel 1972 e il restauro del 1992–93 diede all’edificio le linee coloniali.",
+      "居民于 1945 年发起建堂，1972 年迎来圣母像，1992 至 1993 年的翻修改成了如今的殖民风格。"
+    ],
+    "visit": [
+      "Tomá Avenida de los Incas hasta la Biblioteca Lugones. Cruzá hacia la capilla para reconocer el arco de entrada y el campanario.",
+      "Follow Avenida de los Incas to Biblioteca Lugones. Cross to the chapel and look for its arched entrance and bell tower.",
+      "Segui Avenida de los Incas fino alla Biblioteca Lugones. Attraversa verso la cappella per osservare l’arco d’ingresso e il campanile.",
+      "沿印加大道到卢戈内斯图书馆，过街即可看到小堂的拱形入口和钟楼。"
+    ]
+  },
+  {
     "slug": "reserva-florofaunistica",
     "name": "Reserva Florofaunística",
     "address": "Rincón del Este · Camino al Filo",
@@ -920,6 +1001,7 @@ export const nearbyRoutes = [
       "梅洛老城"
     ],
     "places": [
+      "plaza-sobremonte",
       "capilla-del-rosario",
       "casa-del-poeta",
       "casa-palmira"
@@ -933,6 +1015,8 @@ export const nearbyRoutes = [
       "白石区"
     ],
     "places": [
+      "biblioteca-lugones",
+      "capilla-fatima",
       "el-viejo-molino",
       "museo-lolma",
       "casa-del-bicentenario",

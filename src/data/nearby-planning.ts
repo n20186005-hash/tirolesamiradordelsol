@@ -686,6 +686,54 @@ const plans: Record<string, VisitPlan> = {
       "先看外观和它在镇街上的位置，再接着走南线。"
     ]
   },
+  "capilla-fatima": {
+  "kind": "faith",
+  "minutes": "15–25",
+  "tip": [
+    "Encuadrá el arco y el campanario desde un lateral del frente, sin bloquear la puerta.",
+    "Frame the arch and bell tower from one side of the façade, leaving the doorway clear.",
+    "Inquadra arco e campanile da un lato della facciata, lasciando libero l’ingresso.",
+    "从正面略偏一侧同时拍拱门和钟楼，给入口留出通道。"
+  ],
+  "fees": [
+    "La fachada se ve desde la calle. Para entrar, consultá el horario del templo.",
+    "The façade is visible from the street. Check the chapel’s opening arrangements for an interior visit.",
+    "La facciata si vede dalla strada. Per entrare consulta gli orari della cappella.",
+    "在街上即可看外观，入内请先查看小堂开放安排。"
+  ]
+},
+  "biblioteca-lugones": {
+  "kind": "scheduled",
+  "minutes": "20–40",
+  "tip": [
+    "Desde la vereda encuadrá la fachada rosada y el borde del techo. Pedí permiso para hacer fotos adentro.",
+    "From the pavement, frame the pink façade and roofline. Ask before taking indoor photos.",
+    "Dal marciapiede inquadra la facciata rosa e il profilo del tetto. Chiedi il permesso per fotografare all’interno.",
+    "从人行道拍粉色正面和屋檐，室内拍照先征求同意。"
+  ],
+  "fees": [
+    "Consultá a la biblioteca por el acceso a la sala y las condiciones de préstamo.",
+    "Ask the library about reading-room access and borrowing arrangements.",
+    "Chiedi alla biblioteca come accedere alla sala e quali sono le condizioni di prestito.",
+    "阅览室入场和借阅条件请联系图书馆。"
+  ]
+},
+  "plaza-sobremonte": {
+  "kind": "reserve",
+  "minutes": "20–30",
+  "tip": [
+    "Desde un borde de la plaza encuadrá el paseo y las farolas con la capilla al fondo.",
+    "Frame the path and lamps from the edge of the square, with the chapel behind them.",
+    "Dal bordo della piazza inquadra il viale e i lampioni con la cappella sullo sfondo.",
+    "从广场边缘把步道和路灯放在前景，小堂放在远处。"
+  ],
+  "fees": [
+    "Acceso libre a la plaza pública.",
+    "The public square is free to enter.",
+    "L’accesso alla piazza pubblica è gratuito.",
+    "公共广场免费进入。"
+  ]
+},
   "mundhongo": {
     "kind": "scheduled",
     "minutes": "45–75",

@@ -1,6 +1,24 @@
 type Translations = [string, string, string, string];
 
 const management = {
+  "plaza-sobremonte": [
+  "La Municipalidad de Villa de Merlo intervino en la renovación de la plaza pública.",
+  "Villa de Merlo Municipality took part in renovating this public square.",
+  "Il Comune di Villa de Merlo ha partecipato al rinnovo della piazza pubblica.",
+  "梅洛镇政府参与了这处公共广场的翻修。"
+],
+  "biblioteca-lugones": [
+  "La Biblioteca Popular Lugones atiende consultas sobre la sala y sus servicios.",
+  "Biblioteca Popular Lugones handles enquiries about the reading room and its services.",
+  "La Biblioteca Popular Lugones risponde alle domande sulla sala e sui servizi.",
+  "阅览室和服务由卢戈内斯民众图书馆接待咨询。"
+],
+  "capilla-fatima": [
+  "Es una capilla católica. La Secretaría de Turismo de Villa de Merlo publica su ficha de visita.",
+  "This is a Catholic chapel. Villa de Merlo’s tourism office publishes its visitor information.",
+  "È una cappella cattolica. L’ufficio turistico di Villa de Merlo pubblica la scheda di visita.",
+  "这里是天主教小堂，梅洛镇旅游局提供参观资料。"
+],
   "municipalReserve": [
     "La Municipalidad de Villa de Merlo gestiona esta reserva natural municipal.",
     "Villa de Merlo Municipality manages this municipal nature reserve.",
@@ -603,6 +621,54 @@ const guides: Record<string, Guide> = {
       "先从正面看小堂和街道的关系。如遇庆典，按对公众开放的路线走。"
     ]
   },
+  "capilla-fatima": {
+  "management": "capilla-fatima",
+  "managementSource": "https://villademerlo.tur.ar/experiencias-de-fe/",
+  "photo": [
+    "Encuadrá el arco y el campanario desde un lateral del frente, sin bloquear la puerta.",
+    "Frame the arch and bell tower from one side of the façade, leaving the doorway clear.",
+    "Inquadra arco e campanile da un lato della facciata, lasciando libero l’ingresso.",
+    "从正面略偏一侧同时拍拱门和钟楼，给入口留出通道。"
+  ],
+  "walk": [
+    "Tomá Avenida de los Incas hasta la Biblioteca Lugones. Cruzá hacia la capilla para reconocer el arco de entrada y el campanario.",
+    "Follow Avenida de los Incas to Biblioteca Lugones. Cross to the chapel and look for its arched entrance and bell tower.",
+    "Segui Avenida de los Incas fino alla Biblioteca Lugones. Attraversa verso la cappella per osservare l’arco d’ingresso e il campanile.",
+    "沿印加大道到卢戈内斯图书馆，过街即可看到小堂的拱形入口和钟楼。"
+  ]
+},
+  "biblioteca-lugones": {
+  "management": "biblioteca-lugones",
+  "managementSource": "https://biblioteca-lugones-piedra-blanca.webnode.es/contactanos/",
+  "photo": [
+    "Desde la vereda encuadrá la fachada rosada y el borde del techo. Pedí permiso para hacer fotos adentro.",
+    "From the pavement, frame the pink façade and roofline. Ask before taking indoor photos.",
+    "Dal marciapiede inquadra la facciata rosa e il profilo del tetto. Chiedi il permesso per fotografare all’interno.",
+    "从人行道拍粉色正面和屋檐，室内拍照先征求同意。"
+  ],
+  "walk": [
+    "Buscá la casa rosada en Avenida de los Incas 2503, frente a la capilla. Visitá primero la biblioteca si está abierta y seguí a pie hacia El Viejo Molino.",
+    "Find the pink house at Avenida de los Incas 2503, opposite the chapel. Visit the library first if it is open, then walk to El Viejo Molino.",
+    "Cerca la casa rosa al 2503 di Avenida de los Incas, di fronte alla cappella. Visita prima la biblioteca se è aperta, poi prosegui a piedi verso El Viejo Molino.",
+    "在印加大道 2503 号找小堂对面的粉色老屋。开放时先参观图书馆，再步行前往旧磨坊保护区。"
+  ]
+},
+  "plaza-sobremonte": {
+  "management": "plaza-sobremonte",
+  "managementSource": "https://villademerlo.tur.ar/wp-content/uploads/2025/10/Manual-de-bases-VDM-2025.pdf#page=41",
+  "photo": [
+    "Desde un borde de la plaza encuadrá el paseo y las farolas con la capilla al fondo.",
+    "Frame the path and lamps from the edge of the square, with the chapel behind them.",
+    "Dal bordo della piazza inquadra il viale e i lampioni con la cappella sullo sfondo.",
+    "从广场边缘把步道和路灯放在前景，小堂放在远处。"
+  ],
+  "walk": [
+    "Entrá a pie por Juan de Videla. Recorré el paseo central y salí hacia la capilla por el lado de Presbítero Becerra.",
+    "Enter on foot from Juan de Videla. Follow the central path and leave toward the chapel on the Presbítero Becerra side.",
+    "Entra a piedi da Juan de Videla. Percorri il viale centrale e raggiungi la cappella dal lato di Presbítero Becerra.",
+    "从胡安·德维德拉街步行进入，走过中央步道，再从贝塞拉神父街一侧前往小堂。"
+  ]
+},
   "mundhongo": {
     "management": "privateVenue",
     "photo": [
