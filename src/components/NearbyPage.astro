@@ -61,6 +61,14 @@ const extra = [
 ][i];
 const country = ["Argentina", "Argentina", "Argentina", "阿根廷"][i];
 const mapAddress = entry && [entry.name, entry.address.replaceAll(" · ", ", "), province, "Argentina"].join(", ");
+const address = entry?.slug === "capilla-fatima"
+  ? entry.address.replace("frente a Biblioteca Lugones", [
+      "frente a Biblioteca Lugones",
+      "opposite Biblioteca Lugones",
+      "di fronte alla Biblioteca Lugones",
+      "卢戈内斯图书馆对面",
+    ][i])
+  : entry?.address;
 const mapsSearch = (query: string) => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(query);
 const mapUrl = heritage ? entry?.map : mapAddress && mapsSearch(mapAddress);
 const waterfallPin = mapsSearch("-32.338612,-64.942083");
@@ -112,7 +120,7 @@ const languageNames = ["Español", "English", "Italiano", "中文"];
               class="mt-5 inline-block rounded-full bg-white px-5 py-3 text-sm font-semibold text-slate-950">{entry.name} · {detail.map}</a>
           </>}
         </div>
-        {entry && <img src={entry.image} alt={entry.name + " · " + entry.address} width="800" height="500" decoding="async"
+        {entry && <img src={entry.image} alt={entry.name + " · " + address} width="800" height="500" decoding="async"
           class="aspect-[8/5] w-full rounded-[1.5rem] object-cover" />}
       </div>
     </section>
@@ -133,7 +141,7 @@ const languageNames = ["Español", "English", "Italiano", "中文"];
       <section class="max-w-3xl rounded-[1.75rem] border border-stone-200 bg-white/85 p-6">
         <h2 class="text-2xl font-semibold text-slate-950">{copy.facts}</h2>
         <dl class="mt-4 space-y-3 text-slate-700">
-          <div><dt class="font-semibold">{copy.address}</dt><dd>{entry.address}</dd></div>
+          <div><dt class="font-semibold">{copy.address}</dt><dd>{address}</dd></div>
           <div><dt class="font-semibold">{extra.kind}</dt><dd>{practical?.kind[i] ?? plan.type.name[i]}</dd></div>
           <div><dt class="font-semibold">{extra.region}</dt><dd>{province}, {country}</dd></div>
           <div><dt class="font-semibold">{extra.hours}</dt><dd>{listedHours ?? plan.type.hours[i]}</dd></div>
@@ -167,7 +175,7 @@ const languageNames = ["Español", "English", "Italiano", "中文"];
       <section class="max-w-3xl">
         <h2 class="text-2xl font-semibold text-slate-950">{detail.plan}</h2>
         <ol class="mt-4 list-decimal space-y-3 pl-6 leading-7 text-slate-700">
-          <li>{detail.start} <a class="underline" href={directionsUrl}>{entry.slug === "salto-del-tabaquillo" ? "Reserva Florofaunística" : entry.address}</a>.</li>
+          <li>{detail.start} <a class="underline" href={directionsUrl}>{entry.slug === "salto-del-tabaquillo" ? "Reserva Florofaunística" : address}</a>.</li>
           <li>{guide.walk[i]}</li>
           {heritage && <li>{heritage.route[i]}</li>}
           {nearbyStop && <li>{detail.after} <a class="underline" href={nearbyPath(locale, nearbyStop.slug)}>{nearbyStop.name}</a>.</li>}
@@ -225,7 +233,7 @@ const languageNames = ["Español", "English", "Italiano", "中文"];
       </section>
       <section class="max-w-3xl">
         <h2 class="text-2xl font-semibold text-slate-950">{extra.map}</h2>
-        <p class="mt-3">{entry.address}, {province}, {country}</p>
+        <p class="mt-3">{address}, {province}, {country}</p>
         <a class="mt-2 inline-block underline" href={directionsUrl}>{detail.directions} · {entry.slug === "salto-del-tabaquillo" ? "Reserva Florofaunística" : entry.name}</a>
         {entry.slug === "salto-del-tabaquillo" && <a class="mt-2 block underline" href={waterfallPin}>{detail.location} · {entry.name}</a>}
       </section>
