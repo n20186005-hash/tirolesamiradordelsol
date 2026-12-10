@@ -1,6 +1,6 @@
 ---
 import { getNearbyRating } from "../data/nearby-ratings";
-import { heritageVisits } from "../data/merlo-heritage";
+import { heritagePractical, heritageVisits } from "../data/merlo-heritage";
 import SerranoRoute from "./SerranoRoute.astro";
 import { getVisitPlan } from "../data/nearby-planning";
 import { getNearbyGuide } from "../data/nearby-guides";
@@ -38,10 +38,11 @@ const directoryDescription = [
   "Scopri i luoghi da visitare a Merlo e dintorni, dal centro storico alle sierras e ai laghi artificiali.",
   "按路线查找梅洛镇及周边景点，从历史街区到山脊观景点和水库。",
 ][i];
+const practical = entry && heritagePractical[entry.slug];
 const heritage = entry && heritageVisits[entry.slug];
 const guide = entry && getNearbyGuide(entry.slug);
 const plan = entry && getVisitPlan(entry.slug);
-const listedHours = plan?.hours?.[i] ?? entry?.hours?.[i];
+const listedHours = practical?.hours[i] ?? plan?.hours?.[i] ?? entry?.hours?.[i];
 const visitSource = plan?.source ?? entry?.source;
 const regionIndex = entry ? nearbyRoutes.findIndex((group) => group.places.includes(entry.slug)) : -1;
 const lodging = [
@@ -133,8 +134,11 @@ const languageNames = ["Español", "English", "Italiano", "中文"];
         <h2 class="text-2xl font-semibold text-slate-950">{copy.facts}</h2>
         <dl class="mt-4 space-y-3 text-slate-700">
           <div><dt class="font-semibold">{copy.address}</dt><dd>{entry.address}</dd></div>
-          <div><dt class="font-semibold">{extra.kind}</dt><dd>{plan.type.name[i]}</dd></div>
+          <div><dt class="font-semibold">{extra.kind}</dt><dd>{practical?.kind[i] ?? plan.type.name[i]}</dd></div>
           <div><dt class="font-semibold">{extra.region}</dt><dd>{province}, {country}</dd></div>
+          <div><dt class="font-semibold">{extra.hours}</dt><dd>{listedHours ?? plan.type.hours[i]}</dd></div>
+          <div><dt class="font-semibold">{extra.fees}</dt><dd>{plan.fees?.[i] ?? plan.type.fees[i]}</dd></div>
+          <div><dt class="font-semibold">{detail.directions}</dt><dd><a class="underline" href={directionsUrl}>{extra.map}</a></dd></div>
           <div><dt class="font-semibold">{extra.duration}</dt><dd>{plan.minutes} {extra.minutes}</dd></div>
         </dl>
       </section>
@@ -201,6 +205,10 @@ const languageNames = ["Español", "English", "Italiano", "中文"];
             <summary class="cursor-pointer font-semibold">{heritage?.question[i] ?? plan.type.question[i]}</summary>
             <p class="mt-2">{heritage?.answer[i] ?? plan.type.answer[i]}</p>
           </details>
+          {practical?.faq.map(([question, answer]) => <details class="rounded-2xl border border-stone-200 bg-white/85 p-4">
+            <summary class="cursor-pointer font-semibold">{question[i]}</summary>
+            <p class="mt-2">{answer[i]}</p>
+          </details>)}
           {nearbyStop && <details class="rounded-2xl border border-stone-200 bg-white/85 p-4">
             <summary class="cursor-pointer font-semibold">{detail.combine}</summary>
             <p class="mt-2"><a class="underline" href={nearbyPath(locale, nearbyStop.slug)}>{nearbyStop.name}</a> · {nearbyStop.summary[i]}</p>

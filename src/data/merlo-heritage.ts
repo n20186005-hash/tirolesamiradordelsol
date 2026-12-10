@@ -55,3 +55,30 @@ export const heritageVisits: Record<string, { detail: string[]; route: string[];
     answer: ["Buscá la puerta de arco frente a la Biblioteca Lugones, sobre Avenida de los Incas.", "Look for the arched doorway opposite Biblioteca Lugones on Avenida de los Incas.", "Cerca il portale ad arco di fronte alla Biblioteca Lugones su Avenida de los Incas.", "在印加大道的卢戈内斯图书馆对面找拱形门。"],
   },
 };
+
+export const heritagePractical: Record<string, { kind: string[]; hours: string[]; faq: [string[], string[]][] }> = {
+  "plaza-sobremonte": {
+    kind: ["Plaza pública histórica", "Historic public square", "Piazza pubblica storica", "历史公共广场"],
+    hours: ["Recorré la plaza de día para ver los detalles. La visita a la capilla histórica tiene su propio horario.", "Visit the square by daylight to see the details. The historic chapel has its own visiting hours.", "Visita la piazza di giorno per osservare i dettagli. La cappella storica ha orari propri.", "建议白天逛广场，方便看清细节。历史小堂另有参观时间。"],
+    faq: [
+      [["¿Se paga entrada?", "Is there an admission fee?", "Si paga l’ingresso?", "广场要买票吗？"], ["La plaza es de acceso libre.", "The square is free to enter.", "L’accesso alla piazza è gratuito.", "公共广场免费进入。"]],
+      [["¿Dónde empiezo si voy a pie?", "Where should I start on foot?", "Da dove parto a piedi?", "步行从哪边进？"], ["Entrá por Juan de Videla y seguí el paseo central hacia el lado de Presbítero Becerra.", "Enter from Juan de Videla and take the central path toward the Presbítero Becerra side.", "Entra da Juan de Videla e segui il viale centrale verso Presbítero Becerra.", "从胡安·德维德拉街进入，沿中央步道走向贝塞拉神父街一侧。"]],
+    ],
+  },
+  "biblioteca-lugones": {
+    kind: ["Biblioteca popular en una casa histórica", "Community library in a historic house", "Biblioteca popolare in una casa storica", "历史建筑内的民众图书馆"],
+    hours: ["Para visitar la sala, consultá el horario de atención al (02656) 479639. La fachada se ve desde la avenida.", "For reading-room hours, call (02656) 479639. The façade is visible from the avenue.", "Per gli orari della sala di lettura, chiama il (02656) 479639. La facciata si vede dal viale.", "参观阅览室前，可拨打 (02656) 479639 查询开放安排。在大道上即可看外观。"],
+    faq: [
+      [["¿Cómo consulto el préstamo de libros?", "How do I ask about borrowing books?", "Come chiedo informazioni sul prestito?", "怎样咨询借书？"], ["Preguntá en la biblioteca por las condiciones de préstamo o llamá al (02656) 479639.", "Ask the library about borrowing terms or call (02656) 479639.", "Chiedi in biblioteca le condizioni del prestito o chiama il (02656) 479639.", "可到馆咨询借阅条件，或拨打 (02656) 479639。"]],
+      [["¿A qué distancia queda El Viejo Molino?", "How far away is El Viejo Molino?", "Quanto dista El Viejo Molino?", "旧磨坊保护区离这里多远？"], ["La biblioteca indica que la reserva está a unos 50 metros. Podés continuar a pie.", "The library lists the reserve as about 50 metres away. Continue on foot.", "La biblioteca indica che la riserva dista circa 50 metri. Puoi proseguire a piedi.", "馆方标示保护区约在 50 米外，可以步行前往。"]],
+    ],
+  },
+  "capilla-fatima": {
+    kind: ["Capilla católica de barrio", "Neighbourhood Catholic chapel", "Cappella cattolica di quartiere", "社区天主教小堂"],
+    hours: ["Podés ver la fachada desde la avenida. Para conocer el interior, ajustá la visita al horario anunciado por el templo.", "You can see the façade from the avenue. For an interior visit, follow the chapel’s posted hours.", "Puoi vedere la facciata dal viale. Per visitare l’interno, segui gli orari esposti dalla cappella.", "在大道上就能看外观。入内参观按小堂公布的开放安排。"],
+    faq: [
+      [["¿Qué detalles se ven desde afuera?", "What can I see from outside?", "Quali dettagli si vedono dall’esterno?", "从外面能看到哪些细节？"], ["Desde el frente se distinguen la puerta de arco y el campanario lateral.", "The arched doorway and side bell tower are visible from the front.", "Dal fronte si distinguono il portale ad arco e il campanile laterale.", "从正面可看到拱形门和侧面的钟楼。"]],
+      [["¿Cuándo se celebra la fiesta de Fátima?", "When is the feast of Our Lady of Fátima?", "Quando si celebra la festa della Madonna di Fatima?", "法蒂玛圣母庆日是哪一天？"], ["La fecha litúrgica es el 13 de mayo. Consultá el programa del templo para los oficios locales.", "The feast day is 13 May. Check the chapel’s programme for local services.", "La ricorrenza è il 13 maggio. Consulta il programma della cappella per le celebrazioni locali.", "庆日在 5 月 13 日，当地礼仪时间可查看小堂公告。"]],
+    ],
+  },
+};
