@@ -56,8 +56,7 @@ export const nearby: Attraction[] = [
     "slug": "biblioteca-lugones",
     "name": "Biblioteca Popular Leopoldo Lugones",
     "address": "Avenida de los Incas 2503 · Piedra Blanca Arriba · Villa de Merlo",
-    "image": "/images/nearby/merlo-lugones.webp",
-    "imageSource": "https://visitarsanluis.com/localidad/villa-de-merlo/biblioteca-popular-leopoldo-lugones",
+    "image": "/images/nearby/merlo-lugones.webp?v=3d7538ca",
     "map": "https://www.google.com/maps/search/?api=1&query=Biblioteca%20Popular%20Leopoldo%20Lugones%2C%20Avenida%20de%20los%20Incas%202503%20%C2%B7%20Piedra%20Blanca%20Arriba%20%C2%B7%20Villa%20de%20Merlo%2C%20San%20Luis%2C%20Argentina",
     "source": "https://biblioteca-lugones-piedra-blanca.webnode.es/contactanos/",
     "summary": [
@@ -345,8 +344,8 @@ export const nearby: Attraction[] = [
     "name": "Mirador Filo Serrano",
     "address": "Ruta Provincial 5 · Camino al Filo",
     "source": "https://visitarsanluis.com/blog/post/7-miradores-que-no-te-podes-perder-en-merlo-san-luis",
-    "imageSource": "https://visitarsanluis.com/storage/app/uploads/public/622/228/9ec/6222289ec6ec6620289444.jpg",
-    "image": "/images/nearby/filo-serrano.webp",
+    "imageSource": "https://commons.wikimedia.org/wiki/File:Mirador_del_Sol_Merlo_San_Luis.jpg",
+    "image": "/images/nearby/filo-serrano.webp?v=e6f92b77",
     "map": "https://www.google.com/maps/search/?api=1&query=Mirador%20Filo%20Serrano%20Ruta%20Provincial%205%20%C2%B7%20Camino%20al%20Filo%2C%20Villa%20de%20Merlo%2C%20San%20Luis%2C%20Argentina",
     "summary": [
       "El mirador de la cresta, por encima del Mirador del Sol, a unos 2.200 metros.",
@@ -373,8 +372,8 @@ export const nearby: Attraction[] = [
     "address": "El Ciprés y Presbítero Becerra · Villa de Merlo",
     "province": "San Luis",
     "source": "https://visitarsanluis.com/localidad/villa-de-merlo/capilla-nuestra-senora-del-rosario",
-    "imageSource": "https://visitarsanluis.com/storage/app/uploads/public/636/98d/16d/thumb_5758_934_518_0_0_crop.webp",
-    "image": "/images/nearby/capilla-del-rosario.webp",
+    "imageSource": "https://commons.wikimedia.org/wiki/File:Templo_Hist%C3%B3rico-Villa_de_Merlo._S.L.JPG",
+    "image": "/images/nearby/capilla-del-rosario.webp?v=20445d47",
     "map": "https://www.google.com/maps/search/?api=1&query=Capilla%20Nuestra%20Se%C3%B1ora%20del%20Rosario%2C%20El%20Cipr%C3%A9s%20y%20Presb%C3%ADtero%20Becerra%2C%20Villa%20de%20Merlo%2C%20San%20Luis%2C%20Argentina",
     "summary": [
       "Santuario colonial de adobe frente a la plaza fundacional.",
@@ -492,8 +491,7 @@ export const nearby: Attraction[] = [
     "address": "Ruta Provincial 5 · Villa de Merlo",
     "province": "San Luis",
     "source": "https://visitarsanluis.com/blog/post/mirador-del-tala-caido-sacate-una-foto-en-merlo",
-    "imageSource": "https://visitarsanluis.com/storage/app/uploads/public/61f/400/fb5/thumb_5098_1080_720_0_0_crop.webp",
-    "image": "/images/nearby/mirador-tala-caido.webp",
+    "image": "/images/nearby/mirador-tala-caido.webp?v=deda30e2",
     "map": "https://www.google.com/maps/search/?api=1&query=Mirador%20del%20Tala%20Ca%C3%ADdo%2C%20Ruta%20Provincial%205%2C%20Villa%20de%20Merlo%2C%20San%20Luis%2C%20Argentina",
     "summary": [
       "Un balcón al valle del Conlara junto al cartel de Villa de Merlo.",
@@ -772,8 +770,7 @@ export const nearby: Attraction[] = [
     "address": "Ruta Provincial 1 · Villa Larca",
     "province": "San Luis",
     "source": "https://visitarsanluis.com/blog/post/el-chorro-de-san-ignacio-villa-larca",
-    "imageSource": "https://visitarsanluis.com/storage/app/uploads/public/5cd/1b6/aec/thumb_44_934_518_0_0_crop.webp",
-    "image": "/images/nearby/chorro-san-ignacio.webp",
+    "image": "/images/nearby/chorro-san-ignacio.webp?v=bbd1adb7",
     "map": "https://www.google.com/maps/search/?api=1&query=Chorro%20de%20San%20Ignacio%2C%20Ruta%20Provincial%201%2C%20Villa%20Larca%2C%20San%20Luis%2C%20Argentina",
     "summary": [
       "La cascada y el arroyo de un desvío serrano al sur de Villa Larca.",
@@ -828,8 +825,7 @@ export const nearby: Attraction[] = [
     "address": "Valle del Conlara · San Luis",
     "province": "San Luis",
     "source": "https://visitarsanluis.com/blog/post/dique-san-felipe",
-    "imageSource": "https://visitarsanluis.com/storage/app/uploads/public/615/1ac/4f7/6151ac4f7f131889134572.jpg",
-    "image": "/images/nearby/dique-san-felipe.webp",
+    "image": "/images/nearby/dique-san-felipe.webp?v=79f2f16c",
     "map": "https://www.google.com/maps/search/?api=1&query=Dique%20San%20Felipe%2C%20Valle%20del%20Conlara%2C%20San%20Luis%2C%20San%20Luis%2C%20Argentina",
     "summary": [
       "Embalse amplio del Valle del Conlara, con orillas abiertas.",
@@ -856,8 +852,8 @@ export const nearby: Attraction[] = [
     "address": "Papagayos · San Luis",
     "province": "San Luis",
     "source": "https://visitarsanluis.com/blog/post/balneario-y-camping-municipal-de-papagayos",
-    "imageSource": "https://visitarsanluis.com/storage/app/uploads/public/621/cca/6d1/621cca6d1c018195021029.jpg",
-    "image": "/images/nearby/balneario-papagayos.webp",
+    "imageSource": "https://commons.wikimedia.org/wiki/File:Arroyo_Papagayos.JPG",
+    "image": "/images/nearby/balneario-papagayos.webp?v=a7801a0a",
     "map": "https://www.google.com/maps/search/?api=1&query=Balneario%20Municipal%20de%20Papagayos%2C%20Papagayos%2C%20San%20Luis%2C%20San%20Luis%2C%20Argentina",
     "summary": [
       "Camping municipal junto a un arroyo del corredor de los Comechingones.",

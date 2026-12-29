@@ -13,6 +13,19 @@ interface Props { locale: Locale; slug?: string }
 const { locale, slug } = Astro.props;
 const entry = nearby.find((place) => place.slug === slug);
 const i = nearbyLocales.indexOf(locale);
+const routeDiagram = entry && ["biblioteca-lugones", "mirador-tala-caido", "chorro-san-ignacio", "dique-san-felipe"].includes(entry.slug);
+const streamArchive = entry?.slug === "balneario-papagayos";
+const imageNote = routeDiagram ? [
+  "Esquema de orientación de esta guía, sin escala. No es una fotografía.",
+  "Our route diagram is drawn without a scale. It is not a photograph.",
+  "Schema di orientamento della guida, fuori scala. Non è una fotografia.",
+  "本站原创路线示意，非实景照片，未按比例绘制。"
+][i] : streamArchive ? [
+  "Cauce del arroyo Papagayos en 2008. La imagen no muestra el balneario municipal.",
+  "Papagayos streambed in 2008. The municipal bathing area is not shown.",
+  "Letto del torrente Papagayos nel 2008. Lo stabilimento balneare comunale non è raffigurato.",
+  "2008 年帕帕加约斯溪谷旧照，画面未展示市政浴场。"
+][i] : "";
 const copy = nearbyLabels[locale];
 const footer = contentByLocale[locale].footer;
 const legal = legalContentByLocale[locale].footerLinks;
@@ -98,7 +111,7 @@ const languageNames = ["Español", "English", "Italiano", "中文"];
 <BaseLayout locale={locale} title={entry ? `${title} | ${province}, Argentina` : title}
   description={entry?.summary[i] ?? directoryDescription}
   canonicalPath={canonical} alternateUrls={nearbyAlternates(origin, slug)} structuredData={schema}
-  socialImage={entry && { path: entry.image, alt: entry.name }}>
+  socialImage={entry && { path: entry.image, alt: imageNote ? (streamArchive ? imageNote : entry.name + " · " + imageNote) : entry.name }}>
   <header class="border-b border-stone-200/70 bg-[#f7f5ef]">
     <nav aria-label={copy.languages} class="mx-auto flex max-w-7xl flex-wrap gap-x-5 gap-y-2 px-5 py-4 text-sm text-slate-700 lg:px-8">
       <a href={localizedPath(locale)}>{copy.home}</a>
@@ -120,7 +133,7 @@ const languageNames = ["Español", "English", "Italiano", "中文"];
               class="mt-5 inline-block rounded-full bg-white px-5 py-3 text-sm font-semibold text-slate-950">{entry.name} · {detail.map}</a>
           </>}
         </div>
-        {entry && <img src={entry.image} alt={entry.name + " · " + address} width="800" height="500" decoding="async"
+        {entry && <img src={entry.image} alt={streamArchive ? imageNote : entry.name + " · " + (imageNote || address)} width="800" height="500" decoding="async"
           class="aspect-[8/5] w-full rounded-[1.5rem] object-cover" />}
       </div>
     </section>
@@ -241,7 +254,22 @@ const languageNames = ["Español", "English", "Italiano", "中文"];
         <a class="underline" href="https://commons.wikimedia.org/wiki/File:Algarrobo_Abuelo_-_Merlo_(SL).JPG">Ojv · Wikimedia Commons</a>
         {" · "}<a class="underline" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>{" · WebP"}
       </p>}
-      {entry.imageSource && !["salto-del-tabaquillo", "algarrobo-abuelo"].includes(entry.slug) &&
+      {entry.slug === "filo-serrano" && <p class="text-sm text-slate-600">
+        <a class="underline" href={entry.imageSource}>Mirador del Sol Merlo San Luis.jpg · Merlo San Luis · Wikimedia Commons</a>
+        {" · "}<a class="underline" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>
+        {" · "}{["Versión reducida en WebP, recorte en pantalla", "WebP preview, cropped for display", "Anteprima WebP, ritagliata sullo schermo", "WebP 预览，显示时裁切"][i]}
+      </p>}
+      {entry.slug === "capilla-del-rosario" && <p class="text-sm text-slate-600">
+        <a class="underline" href={entry.imageSource}>Templo Histórico-Villa de Merlo. S.L.JPG · Sofi espinosa · Wikimedia Commons</a>
+        {" · "}<a class="underline" href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>
+        {" · "}{["Versión reducida en WebP, recorte en pantalla", "WebP preview, cropped for display", "Anteprima WebP, ritagliata sullo schermo", "WebP 预览，显示时裁切"][i]}
+      </p>}
+      {imageNote && <p class="text-sm text-slate-600">{imageNote}
+        {streamArchive && <Fragment>{" "}<a class="underline" href={entry.imageSource}>Arroyo Papagayos.JPG · Xxy99 · Wikimedia Commons</a>
+          {" · "}{["Dominio público", "Public domain", "Pubblico dominio", "公有领域"][i]}{" · WebP"}
+        </Fragment>}
+      </p>}
+      {entry.imageSource && !streamArchive && !["capilla-del-rosario", "filo-serrano", "salto-del-tabaquillo", "algarrobo-abuelo"].includes(entry.slug) &&
         <a class="inline-block text-sm text-slate-600 underline" href={entry.imageSource}>{photoLabel}</a>}
       {entry.slug === "salto-del-tabaquillo" && <p class="text-sm text-slate-600">
         <a class="underline" href="https://commons.wikimedia.org/wiki/File:Salto_del_Tabaquillo.jpg">Norberto Kolus · Wikimedia Commons</a>

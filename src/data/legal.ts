@@ -104,7 +104,7 @@ export const legalContentByLocale: Record<Locale, LegalLocaleContent> = {
           title: "我们如何使用您的信息",
           bullets: [
             "改善网站内容结构、语言体验与整体可用性。",
-            "分析流量来源、访问模式和页面表现，以便进行非商业性的内容优化。",
+            "分析流量来源、访问模式和页面表现，以便进行内容优化。",
             "回应咨询、纠错请求、版权通知或其他合法沟通。",
             "在适用法律要求下履行记录保存、合规披露或安全响应义务。",
           ],
@@ -121,6 +121,8 @@ export const legalContentByLocale: Record<Locale, LegalLocaleContent> = {
           title: "第三方服务",
           paragraphs: [
             "本网站可能会链接或接入第三方服务，例如 Google Maps、Google Analytics 或其他地图、统计和托管基础设施服务。若相关服务被启用，它们将按照各自的隐私政策处理技术数据。",
+            "本站不自动获取天气数据。只有点击预报链接时，浏览器才会打开阿根廷政府的国家气象局（SMN）页面，该页面适用其自身的隐私政策。",
+            "仅正式域名加载 Google Analytics。分析存储默认关闭，经同意后才开启。即使拒绝存储，Google 仍可能收到不使用 Cookie 的统计信号。",
             "当前站点是否实际启用某项第三方服务，以页面上可见的功能、脚本和说明为准。外部站点与嵌入服务不受本政策直接控制。",
           ],
         },
@@ -205,7 +207,7 @@ export const legalContentByLocale: Record<Locale, LegalLocaleContent> = {
         {
           title: "什么是 Cookie",
           paragraphs: [
-            "Cookie 是网站写入浏览器的小型文本记录，用于识别会话、保存语言或功能偏好、衡量匿名访问情况，或支持第三方嵌入服务运行。",
+            "Cookie 是网站写入浏览器的小型文本记录，用于识别会话、保存语言或功能偏好、衡量访问情况，或支持第三方嵌入服务运行。",
           ],
         },
         {
@@ -213,7 +215,7 @@ export const legalContentByLocale: Record<Locale, LegalLocaleContent> = {
           bullets: [
             "维持页面基础运行与安全。",
             "保存语言、同意记录或其他站点偏好。",
-            "在启用统计服务时衡量匿名访问趋势与内容表现。",
+            "在启用统计服务时衡量访问趋势与内容表现。",
           ],
         },
       ],
@@ -231,11 +233,11 @@ export const legalContentByLocale: Record<Locale, LegalLocaleContent> = {
         {
           key: "analytics",
           title: "分析型 Cookie",
-          description: "它们通过收集匿名使用数据，帮助我们理解访客如何与网站互动。",
+          description: "它们通过收集使用数据，帮助我们理解访客如何与网站互动。",
           statusLabel: "Google Analytics",
           statusValue: "可选",
           detailTitle: "Google Analytics",
-          detailBody: "若统计服务被启用，它会记录匿名化的页面访问和使用模式，帮助我们改进内容与信息结构。",
+          detailBody: "仅正式域名加载 Google Analytics。分析存储默认关闭，经同意后才开启。即使拒绝存储，Google 仍可能收到不使用 Cookie 的统计信号。",
         },
         {
           key: "preferences",
@@ -253,14 +255,14 @@ export const legalContentByLocale: Record<Locale, LegalLocaleContent> = {
           statusLabel: "个性化广告",
           statusValue: "默认停用",
           detailTitle: "个性化广告",
-          detailBody: "本站当前不以广告投放为核心功能。如未来引入相关服务，将先更新本页并征得适用同意。",
+          detailBody: "本站目前不投放广告。若未来启用广告，我们会先更新说明并在需要时征得同意。",
         },
       ],
       consentTitle: "同意管理",
       consentBody:
         "您可以随时返回本页修改偏好。请注意，拒绝可选类别可能会影响未来某些增强功能或统计测量，但不会影响网站基础可访问性。",
       note:
-        "本页记录的是浏览器本地偏好设置，用于在当前站点后续启用可选服务时尊重您的选择；它本身不会立即激活第三方脚本。",
+        "浏览器在本地保存您的选择。更改分析偏好会在正式站点更新同意状态，不会启用广告。",
       saveLabel: "保存偏好设置",
       rejectLabel: "拒绝一切",
       savedMessage: "Cookie 偏好已保存。",
@@ -295,7 +297,7 @@ export const legalContentByLocale: Record<Locale, LegalLocaleContent> = {
           title: "How we use your information",
           bullets: [
             "To improve site structure, multilingual usability, and overall content quality.",
-            "To analyze traffic sources, browsing patterns, and page performance for non-commercial editorial optimization.",
+            "To analyze traffic sources, browsing patterns, and page performance for editorial optimization.",
             "To respond to questions, correction requests, copyright notices, or other lawful communications.",
             "To comply with legal, security, or record-keeping obligations where applicable.",
           ],
@@ -312,6 +314,8 @@ export const legalContentByLocale: Record<Locale, LegalLocaleContent> = {
           title: "Third-party services",
           paragraphs: [
             "This website may link to or rely on third-party services such as Google Maps, Google Analytics, or hosting and infrastructure providers. If such services are enabled, they process technical data under their own privacy policies.",
+            "This guide does not fetch weather data automatically. The forecast link opens the Argentine government’s SMN page only when selected. That page has its own privacy policy.",
+            "Google Analytics loads only on the production domain. Analytics storage is denied by default and enabled with consent. Google may receive cookieless measurement signals even when storage is denied.",
             "Whether a specific third-party service is actually active depends on the visible features, scripts, and disclosures present on the site at the time of access.",
           ],
         },
@@ -396,7 +400,7 @@ export const legalContentByLocale: Record<Locale, LegalLocaleContent> = {
         {
           title: "What cookies are",
           paragraphs: [
-            "Cookies are small text records written to your browser to recognize sessions, store language or display preferences, measure anonymous visits, or support third-party embedded services.",
+            "Cookies are small text records written to your browser to recognize sessions, store language or display preferences, measure visits, or support third-party embedded services.",
           ],
         },
         {
@@ -404,7 +408,7 @@ export const legalContentByLocale: Record<Locale, LegalLocaleContent> = {
           bullets: [
             "To keep basic pages functioning and secure.",
             "To remember language, consent, or site preferences.",
-            "To measure anonymous visit trends when analytics services are enabled.",
+            "To measure visit trends when analytics services are enabled.",
           ],
         },
       ],
@@ -422,11 +426,11 @@ export const legalContentByLocale: Record<Locale, LegalLocaleContent> = {
         {
           key: "analytics",
           title: "Analytics Cookies",
-          description: "Help us understand how visitors interact with the website through aggregated, anonymous measurement.",
+          description: "Help us understand how visitors interact with the website through aggregated measurement.",
           statusLabel: "Google Analytics",
           statusValue: "Optional",
           detailTitle: "Google Analytics",
-          detailBody: "If analytics services are enabled, they collect anonymized page-use signals to improve content and structure.",
+          detailBody: "Google Analytics loads only on the production domain. Analytics storage is denied by default and enabled with consent. Google may receive cookieless measurement signals even when storage is denied.",
         },
         {
           key: "preferences",
@@ -444,14 +448,14 @@ export const legalContentByLocale: Record<Locale, LegalLocaleContent> = {
           statusLabel: "Personalized Ads",
           statusValue: "Disabled by default",
           detailTitle: "Personalized Ads",
-          detailBody: "The site is not primarily advertising-driven. If such services are introduced later, this page will be updated first.",
+          detailBody: "Ads are currently disabled. Before enabling them, we will update this notice and seek consent where required.",
         },
       ],
       consentTitle: "Consent management",
       consentBody:
         "You may return to this page at any time to change your preferences. Rejecting optional categories may affect future enhanced features or audience measurement, but not basic site access.",
       note:
-        "This page stores local browser preferences so the site can respect your choices if optional services are activated later; saving preferences here does not itself load third-party scripts.",
+        "Your browser saves your choices locally. Changing analytics preferences updates consent on the production site and does not enable ads.",
       saveLabel: "Save Preferences",
       rejectLabel: "Reject All",
       savedMessage: "Cookie preferences saved.",
@@ -486,7 +490,7 @@ export const legalContentByLocale: Record<Locale, LegalLocaleContent> = {
           title: "Come usiamo le informazioni",
           bullets: [
             "Per migliorare struttura, usabilita multilingue e qualita dei contenuti.",
-            "Per analizzare origini del traffico, modelli di visita e rendimento delle pagine in chiave editoriale non commerciale.",
+            "Per analizzare origini del traffico, modelli di visita e rendimento delle pagine in chiave editoriale.",
             "Per rispondere a domande, richieste di correzione, notifiche di copyright o altre comunicazioni lecite.",
             "Per adempiere a obblighi legali, di sicurezza o conservazione dei registri se applicabili.",
           ],
@@ -502,6 +506,8 @@ export const legalContentByLocale: Record<Locale, LegalLocaleContent> = {
           title: "Servizi di terze parti",
           paragraphs: [
             "Il sito puo collegarsi o affidarsi a servizi di terze parti come Google Maps, Google Analytics o fornitori di hosting e infrastruttura. Se attivati, tali servizi trattano dati tecnici secondo le proprie informative.",
+            "La guida non scarica dati meteo automaticamente. Solo aprendo il link alle previsioni si accede alla pagina del governo argentino dedicata al SMN, soggetta alla propria informativa sulla privacy.",
+            "Google Analytics si carica solo sul dominio di produzione. La memorizzazione per le analisi è disattivata fino al consenso. Google può ricevere segnali di misurazione senza cookie anche in caso di rifiuto.",
           ],
         },
         {
@@ -585,7 +591,7 @@ export const legalContentByLocale: Record<Locale, LegalLocaleContent> = {
         {
           title: "Cosa sono i cookie",
           paragraphs: [
-            "I cookie sono piccoli file di testo salvati nel browser per riconoscere sessioni, memorizzare lingua o preferenze, misurare visite anonime o supportare servizi incorporati di terze parti.",
+            "I cookie sono piccoli file di testo salvati nel browser per riconoscere sessioni, memorizzare lingua o preferenze, misurare visite o supportare servizi incorporati di terze parti.",
           ],
         },
         {
@@ -593,7 +599,7 @@ export const legalContentByLocale: Record<Locale, LegalLocaleContent> = {
           bullets: [
             "Per mantenere il sito funzionante e sicuro.",
             "Per ricordare lingua, consenso e preferenze.",
-            "Per misurare trend anonimi di visita quando i servizi analitici sono attivi.",
+            "Per misurare trend di visita quando i servizi analitici sono attivi.",
           ],
         },
       ],
@@ -611,11 +617,11 @@ export const legalContentByLocale: Record<Locale, LegalLocaleContent> = {
         {
           key: "analytics",
           title: "Cookie Analitici",
-          description: "Aiutano a capire come i visitatori usano il sito tramite misurazioni aggregate e anonime.",
+          description: "Aiutano a capire come i visitatori usano il sito tramite misurazioni aggregate.",
           statusLabel: "Google Analytics",
           statusValue: "Opzionale",
           detailTitle: "Google Analytics",
-          detailBody: "Se attivo, raccoglie segnali anonimizzati di utilizzo per migliorare contenuti e struttura.",
+          detailBody: "Google Analytics si carica solo sul dominio di produzione. La memorizzazione per le analisi è disattivata fino al consenso. Google può ricevere segnali di misurazione senza cookie anche in caso di rifiuto.",
         },
         {
           key: "preferences",
@@ -633,14 +639,14 @@ export const legalContentByLocale: Record<Locale, LegalLocaleContent> = {
           statusLabel: "Pubblicita Personalizzata",
           statusValue: "Disattivati di default",
           detailTitle: "Pubblicita Personalizzata",
-          detailBody: "Il sito non e centrato sulla pubblicita. Se questi servizi verranno introdotti, la pagina sara aggiornata prima.",
+          detailBody: "Gli annunci sono disattivati. Prima di attivarli aggiorneremo questa informativa e chiederemo il consenso ove necessario.",
         },
       ],
       consentTitle: "Gestione del consenso",
       consentBody:
         "Puoi tornare in questa pagina in qualsiasi momento per modificare le preferenze. Rifiutare le categorie opzionali puo limitare funzioni avanzate future o misurazioni statistiche, ma non l'accesso di base al sito.",
       note:
-        "Questa pagina salva preferenze locali del browser per rispettare le tue scelte se servizi opzionali verranno attivati in futuro; salvare qui non carica da solo script di terze parti.",
+        "Il browser salva le preferenze in locale. Le modifiche aggiornano il consenso alle analisi sul sito di produzione senza attivare annunci.",
       saveLabel: "Salva Preferenze",
       rejectLabel: "Rifiuta Tutto",
       savedMessage: "Preferenze cookie salvate.",
@@ -675,7 +681,7 @@ export const legalContentByLocale: Record<Locale, LegalLocaleContent> = {
           title: "Como usamos su informacion",
           bullets: [
             "Para mejorar la estructura del sitio, la experiencia multilingue y la calidad general del contenido.",
-            "Para analizar origenes de trafico, patrones de uso y rendimiento de paginas con fines editoriales no comerciales.",
+            "Para analizar origenes de trafico, patrones de uso y rendimiento de paginas con fines editoriales.",
             "Para responder consultas, solicitudes de correccion, avisos de copyright u otras comunicaciones licitas.",
             "Para cumplir obligaciones legales, de seguridad o de conservacion cuando corresponda.",
           ],
@@ -691,6 +697,8 @@ export const legalContentByLocale: Record<Locale, LegalLocaleContent> = {
           title: "Servicios de terceros",
           paragraphs: [
             "El sitio puede enlazar o depender de servicios de terceros como Google Maps, Google Analytics o proveedores de hosting e infraestructura. Si se activan, trataran datos tecnicos segun sus propias politicas.",
+            "Esta guía no descarga datos meteorológicos automáticamente. El enlace al pronóstico abre la página del SMN del Gobierno argentino solo al seleccionarlo. Allí se aplica su propia política de privacidad.",
+            "Google Analytics solo se carga en el dominio de producción. El almacenamiento de datos analíticos está desactivado hasta obtener el consentimiento. Google puede recibir señales de medición sin cookies incluso si se rechaza el almacenamiento.",
           ],
         },
         {
@@ -774,7 +782,7 @@ export const legalContentByLocale: Record<Locale, LegalLocaleContent> = {
         {
           title: "Que son las cookies",
           paragraphs: [
-            "Las cookies son pequenos registros de texto que el navegador guarda para reconocer sesiones, recordar idioma o preferencias, medir visitas anonimas o permitir servicios incrustados de terceros.",
+            "Las cookies son pequenos registros de texto que el navegador guarda para reconocer sesiones, recordar idioma o preferencias, medir visitas o permitir servicios incrustados de terceros.",
           ],
         },
         {
@@ -782,7 +790,7 @@ export const legalContentByLocale: Record<Locale, LegalLocaleContent> = {
           bullets: [
             "Para mantener el funcionamiento basico y la seguridad del sitio.",
             "Para recordar idioma, consentimiento y preferencias.",
-            "Para medir tendencias anonimas de visita cuando haya servicios analiticos habilitados.",
+            "Para medir tendencias de visita cuando haya servicios analiticos habilitados.",
           ],
         },
       ],
@@ -800,11 +808,11 @@ export const legalContentByLocale: Record<Locale, LegalLocaleContent> = {
         {
           key: "analytics",
           title: "Cookies Analiticas",
-          description: "Ayudan a entender como interactuan los visitantes con el sitio mediante medicion agregada y anonima.",
+          description: "Ayudan a entender como interactuan los visitantes con el sitio mediante medicion agregada.",
           statusLabel: "Google Analytics",
           statusValue: "Opcional",
           detailTitle: "Google Analytics",
-          detailBody: "Si se activa, recopila senales anonimizadas de uso para mejorar contenidos y estructura.",
+          detailBody: "Google Analytics solo se carga en el dominio de producción. El almacenamiento de datos analíticos está desactivado hasta obtener el consentimiento. Google puede recibir señales de medición sin cookies incluso si se rechaza el almacenamiento.",
         },
         {
           key: "preferences",
@@ -822,14 +830,14 @@ export const legalContentByLocale: Record<Locale, LegalLocaleContent> = {
           statusLabel: "Publicidad Personalizada",
           statusValue: "Desactivadas por defecto",
           detailTitle: "Publicidad Personalizada",
-          detailBody: "El sitio no esta orientado a la publicidad. Si esos servicios se incorporan, esta pagina se actualizara antes.",
+          detailBody: "Los anuncios están desactivados. Antes de activarlos actualizaremos este aviso y pediremos el consentimiento cuando corresponda.",
         },
       ],
       consentTitle: "Gestion del consentimiento",
       consentBody:
         "Puede volver a esta pagina en cualquier momento para modificar sus preferencias. Rechazar categorias opcionales puede limitar futuras funciones avanzadas o mediciones estadisticas, pero no el acceso basico.",
       note:
-        "Esta pagina guarda preferencias locales del navegador para respetar sus decisiones si en el futuro se activan servicios opcionales; guardar aqui no carga por si mismo scripts de terceros.",
+        "El navegador guarda sus preferencias localmente. Los cambios actualizan el consentimiento para análisis en el sitio de producción sin activar anuncios.",
       saveLabel: "Guardar Preferencias",
       rejectLabel: "Rechazar Todo",
       savedMessage: "Preferencias de cookies guardadas.",

@@ -454,15 +454,15 @@ export const contentByLocale: Record<Locale, PageContent> = {
       ],
     },
     weather: {
-      title: "实时天气与 7 日预报",
+      title: "梅洛天气与七日预报",
       intro:
-        "以下气象信息依据观景台坐标实时更新，帮助您判断是否需要携带防雨与保暖装备，并合理安排上山时段。",
+        "在阿根廷国家气象局（SMN）页面搜索 Merlo，选择 San Luis 省 Junín 地区的结果。市区预报仅供参考，山脊天气可能不同。",
       currentTitle: "当前天气",
       forecastTitle: "未来数日预报",
       updatedLabel: "更新时间",
       loadingLabel: "正在获取气象数据…",
       errorLabel: "暂时无法获取天气数据，请稍后重试或参考当地气象预报。",
-      refreshLabel: "刷新",
+      refreshLabel: "查看 SMN 预报",
       feelsLikeLabel: "体感",
       humidityLabel: "湿度",
       windLabel: "风速",
@@ -559,7 +559,7 @@ export const contentByLocale: Record<Locale, PageContent> = {
     amenities: {
       title: "周边设施与补给",
       intro:
-        "本网站为非盈利科普项目，仅按类型介绍访客常用设施，不推荐、不背书任何具体商户。以下信息帮助您提前规划补给与停留安排。",
+        "本站仅按类型介绍访客常用设施，不推荐、不背书任何具体商户。以下信息帮助您提前规划补给与停留安排。",
       cards: [
         {
           title: "公共卫生间",
@@ -650,7 +650,7 @@ export const contentByLocale: Record<Locale, PageContent> = {
             {
               question: "可以提前预约滑索吗？",
               answer:
-                "能否预约取决于当日运营安排，一般通过现场或运营方官方渠道办理。本站为独立的公益科普指南，不销售、不代订、不收取佣金，仅说明如何在上山前确认活动状态。",
+                "能否预约取决于当日运营安排，一般通过现场或运营方官方渠道办理。本站为独立旅游指南，不销售、不代订、不收取佣金，仅说明如何在上山前确认活动状态。",
             },
           ],
         },
@@ -811,7 +811,7 @@ export const contentByLocale: Record<Locale, PageContent> = {
     editorial: {
       title: "编辑说明",
       body:
-        "本站以非盈利景点科普为目标，因此页面优先提供位置、环境语境、交通方式、现场照片与官方资料，而不是商业导流、价格刺激或夸张宣传语。",
+        "本站优先提供位置、环境语境、交通方式、现场照片与官方资料，而不是商业导流、价格刺激或夸张宣传语。",
     },
     links: {
       title: "官方延伸链接",
@@ -892,12 +892,12 @@ export const contentByLocale: Record<Locale, PageContent> = {
     imageCredits: {
       title: "图片版权说明",
       body:
-        "本网站所展示的所有图片产权及版权均归原摄影者所有。本站仅以非盈利科普为目的进行展示，不主张对图片的所有权；如权利人对展示方式有异议，可通过本站联系方式提出，我们将及时处理。",
+        "照片和示意图的权利归各自权利人所有。使用时请遵守每件作品适用的许可和署名要求。本站展示图片不代表授予转载或商用许可。如对图片的使用有异议，请通过本站联系我们，我们会及时处理。",
     },
     footer: {
       copyright: "© 2026 Tirolesa Mirador Del Sol指南 · 保留所有权利。",
       disclaimer:
-        "本网站是一个独立的第三方非盈利科普指南项目，我们与阿根廷政府或任何官方机构均无隶属关系。",
+        "本站是独立旅游资讯指南，可能获得广告或其他商业支持，与阿根廷政府或任何官方机构均无隶属关系。",
       mapsLabel: "Google Maps →",
       napTitle: "地点信息",
     },
@@ -1111,15 +1111,15 @@ export const contentByLocale: Record<Locale, PageContent> = {
       ],
     },
     weather: {
-      title: "Live weather and 7-day forecast",
+      title: "Merlo weather and 7-day forecast",
       intro:
-        "The data below updates according to the lookout's coordinates, helping you decide whether to carry rain and warm layers and how to time the ascent.",
+        "On Argentina’s national weather service (SMN) page, search for Merlo and select Junín, San Luis. Conditions on the ridge can differ from the town forecast.",
       currentTitle: "Current conditions",
       forecastTitle: "Next few days",
       updatedLabel: "Updated",
       loadingLabel: "Loading weather data…",
       errorLabel: "Weather data is temporarily unavailable. Please try again later or check a local forecast.",
-      refreshLabel: "Refresh",
+      refreshLabel: "Open SMN forecast",
       feelsLikeLabel: "Feels like",
       humidityLabel: "Humidity",
       windLabel: "Wind",
@@ -1215,7 +1215,7 @@ export const contentByLocale: Record<Locale, PageContent> = {
     amenities: {
       title: "Facilities and supplies",
       intro:
-        "This is a non-profit educational project, so we describe facilities only by type and do not recommend or endorse any specific business. The notes below help you plan supplies and stops in advance.",
+        "We describe facilities only by type and do not recommend or endorse any specific business. The notes below help you plan supplies and stops in advance.",
       cards: [
         {
           title: "Public restrooms",
@@ -1306,7 +1306,7 @@ export const contentByLocale: Record<Locale, PageContent> = {
             {
               question: "Can the zipline be booked in advance?",
               answer:
-                "Availability and the booking method depend on the day's operation and are handled on site or through the operator's official channels. This guide is an independent, non-commercial project: it does not sell, book or charge commission, and only explains how to confirm the activity before going up.",
+                "Availability and the booking method depend on the day's operation and are handled on site or through the operator's official channels. This independent guide does not sell, book or charge commission, and only explains how to confirm the activity before going up.",
             },
           ],
         },
@@ -1472,7 +1472,7 @@ export const contentByLocale: Record<Locale, PageContent> = {
     editorial: {
       title: "Editorial note",
       body:
-        "As a non-profit attraction guide, this site prioritizes orientation, environmental context, access information, on-site photos, and official references over booking prompts or promotional language.",
+        "This independent travel guide prioritizes orientation, environmental context, access information, on-site photos, and official references over booking prompts or promotional language.",
     },
     links: {
       title: "Official reference links",
@@ -1553,12 +1553,12 @@ export const contentByLocale: Record<Locale, PageContent> = {
     imageCredits: {
       title: "Image credits and copyright",
       body:
-        "All images displayed on this website remain the property and copyright of their original photographers. They are shown here for non-profit educational purposes only, and this site claims no ownership of them. If a rights holder objects to the way an image is presented, please contact us through this site and we will respond promptly.",
+        "Rights to photographs and diagrams remain with their respective holders. Each work is subject to its own licensing and credit requirements. Display here does not grant permission to reproduce an image or use it commercially. Rights holders can contact us through this site with any concerns. We will respond promptly.",
     },
     footer: {
       copyright: "© 2026 Tirolesa Mirador Del Sol Guide. All rights reserved.",
       disclaimer:
-        "This website is an independent third-party non-profit educational guide project and has no institutional affiliation with the Government of Argentina or any official authority.",
+        "This independent travel guide may receive support from advertising or other commercial sources. It is unaffiliated with the Argentine government or any official body.",
       mapsLabel: "Google Maps →",
       napTitle: "Location details",
     },
@@ -1772,15 +1772,15 @@ export const contentByLocale: Record<Locale, PageContent> = {
       ],
     },
     weather: {
-      title: "Meteo in tempo reale e previsioni a 7 giorni",
+      title: "Meteo a Merlo e previsioni a 7 giorni",
       intro:
-        "I dati seguenti si aggiornano in base alle coordinate del belvedere, aiutandoti a decidere se portare strati antipioggia e caldi e come programmare la salita.",
+        "Sul sito del servizio meteorologico argentino (SMN), cerca Merlo e scegli Junín, San Luis. Sul crinale il tempo può essere diverso da quello previsto in città.",
       currentTitle: "Condizioni attuali",
       forecastTitle: "Prossimi giorni",
       updatedLabel: "Aggiornato",
       loadingLabel: "Caricamento dati meteo…",
       errorLabel: "Dati meteo temporaneamente non disponibili. Riprova più tardi o consulta una previsione locale.",
-      refreshLabel: "Aggiorna",
+      refreshLabel: "Apri le previsioni SMN",
       feelsLikeLabel: "Percepita",
       humidityLabel: "Umidità",
       windLabel: "Vento",
@@ -1876,7 +1876,7 @@ export const contentByLocale: Record<Locale, PageContent> = {
     amenities: {
       title: "Servizi e rifornimenti",
       intro:
-        "Questo è un progetto divulgativo non profit: descriviamo i servizi solo per tipologia e non consigliamo né sponsorizziamo attività specifiche. Le note seguenti aiutano a pianificare rifornimenti e soste in anticipo.",
+        "Descriviamo i servizi solo per tipologia e non consigliamo né sponsorizziamo attività specifiche. Le note seguenti aiutano a pianificare rifornimenti e soste in anticipo.",
       cards: [
         {
           title: "Servizi igienici pubblici",
@@ -2133,7 +2133,7 @@ export const contentByLocale: Record<Locale, PageContent> = {
     editorial: {
       title: "Nota editoriale",
       body:
-        "Come guida non profit, il sito privilegia orientamento, contesto ambientale, modi di arrivo, immagini sul posto e riferimenti ufficiali rispetto a linguaggio commerciale o inviti alla prenotazione.",
+        "Questa guida turistica indipendente privilegia orientamento, contesto ambientale, modi di arrivo, immagini sul posto e riferimenti ufficiali rispetto a linguaggio commerciale o inviti alla prenotazione.",
     },
     links: {
       title: "Link ufficiali di riferimento",
@@ -2214,12 +2214,12 @@ export const contentByLocale: Record<Locale, PageContent> = {
     imageCredits: {
       title: "Crediti e copyright delle immagini",
       body:
-        "Tutte le immagini mostrate su questo sito restano di proprietà e sotto copyright dei rispettivi fotografi. Sono qui presentate solo a scopo divulgativo e non profit, e il sito non ne rivendica la proprietà. Se un avente diritto si oppone al modo in cui un'immagine è presentata, può contattarci tramite il sito e risponderemo prontamente.",
+        "I diritti sulle fotografie e sugli schemi spettano ai rispettivi titolari. Per ogni opera valgono le relative condizioni di licenza e attribuzione. La pubblicazione sul sito non autorizza la riproduzione o l’uso commerciale. I titolari dei diritti possono contattarci tramite il sito per eventuali segnalazioni. Risponderemo tempestivamente.",
     },
     footer: {
       copyright: "© 2026 Guida Tirolesa Mirador Del Sol. Tutti i diritti riservati.",
       disclaimer:
-        "Questo sito e un progetto indipendente, non profit e divulgativo di terza parte; non ha alcun rapporto istituzionale con il governo argentino o con enti ufficiali.",
+        "Questa guida turistica indipendente può ricevere sostegno dalla pubblicità o da altre fonti commerciali. Non è affiliata al governo argentino né ad altri enti ufficiali.",
       mapsLabel: "Google Maps →",
       napTitle: "Dettagli del luogo",
     },
@@ -2439,15 +2439,15 @@ export const contentByLocale: Record<Locale, PageContent> = {
       ],
     },
     weather: {
-      title: "Clima en tiempo real y pronóstico de 7 días",
+      title: "Tiempo en Merlo y pronóstico a 7 días",
       intro:
-        "Los datos siguientes se actualizan según las coordenadas del mirador, para ayudarte a decidir si llevar capas de abrigo y lluvia y cómo programar la subida.",
+        "En la página del Servicio Meteorológico Nacional (SMN), buscá Merlo y elegí Junín, San Luis. Las condiciones en el filo pueden diferir del pronóstico para la ciudad.",
       currentTitle: "Condiciones actuales",
       forecastTitle: "Próximos días",
       updatedLabel: "Actualizado",
       loadingLabel: "Cargando datos del clima…",
       errorLabel: "Los datos del clima no están disponibles por el momento. Intenta de nuevo más tarde o consulta un pronóstico local.",
-      refreshLabel: "Actualizar",
+      refreshLabel: "Ver pronóstico del SMN",
       feelsLikeLabel: "Sensación",
       humidityLabel: "Humedad",
       windLabel: "Viento",
@@ -2543,7 +2543,7 @@ export const contentByLocale: Record<Locale, PageContent> = {
     amenities: {
       title: "Servicios y abastecimiento",
       intro:
-        "Este es un proyecto divulgativo sin fines de lucro: describimos los servicios solo por tipo y no recomendamos ni respaldamos comercios concretos. Las notas siguientes ayudan a planificar suministros y paradas con antelación.",
+        "Describimos los servicios solo por tipo y no recomendamos ni respaldamos comercios concretos. Las notas siguientes ayudan a planificar suministros y paradas con antelación.",
       cards: [
         {
           title: "Baños públicos",
@@ -2800,7 +2800,7 @@ export const contentByLocale: Record<Locale, PageContent> = {
     editorial: {
       title: "Nota editorial",
       body:
-        "Como guía no lucrativa de divulgación turística, el sitio prioriza orientación, contexto ambiental, formas de llegada, fotos del lugar y referencias oficiales por encima del lenguaje comercial.",
+        "Esta guía turística independiente prioriza orientación, contexto ambiental, formas de llegada, fotos del lugar y referencias oficiales por encima del lenguaje comercial.",
     },
     links: {
       title: "Enlaces oficiales de referencia",
@@ -2881,12 +2881,12 @@ export const contentByLocale: Record<Locale, PageContent> = {
     imageCredits: {
       title: "Créditos y derechos de imagen",
       body:
-        "Todas las imágenes mostradas en este sitio son propiedad y están bajo derechos de autor de sus fotógrafos originales. Se muestran aquí únicamente con fines divulgativos y sin fines de lucro, y este sitio no reclama su propiedad. Si un titular de derechos objeta la forma en que se presenta una imagen, puede contactarnos a través del sitio y responderemos con prontitud.",
+        "Los derechos sobre las fotografías y los esquemas corresponden a sus respectivos titulares. Cada obra tiene sus propias condiciones de licencia y atribución. Su publicación aquí no otorga permiso para reproducirla ni para darle un uso comercial. Los titulares de derechos pueden contactarnos a través del sitio si tienen alguna objeción. Responderemos a la brevedad.",
     },
     footer: {
       copyright: "© 2026 Guía Tirolesa Mirador Del Sol. Todos los derechos reservados.",
       disclaimer:
-        "Este sitio web es un proyecto independiente, no lucrativo y divulgativo de terceros; no tiene relación institucional con el Gobierno de Argentina ni con ninguna entidad oficial.",
+        "Esta guía turística independiente puede recibir apoyo de la publicidad u otras fuentes comerciales. No tiene vínculos institucionales con el Gobierno de Argentina ni con ningún organismo oficial.",
       mapsLabel: "Google Maps →",
       napTitle: "Datos del lugar",
     },
