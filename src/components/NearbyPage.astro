@@ -116,6 +116,7 @@ const languageNames = ["Español", "English", "Italiano", "中文"];
     <nav aria-label={copy.languages} class="mx-auto flex max-w-7xl flex-wrap gap-x-5 gap-y-2 px-5 py-4 text-sm text-slate-700 lg:px-8">
       <a href={localizedPath(locale)}>{copy.home}</a>
       <a href={nearbyPath(locale)}>{copy.directory}</a>
+      {!entry && <a class="underline" href={nearbyPath(locale, "merlo-travel-map")}>{["Mapa de cinco rutas", "Five-route map", "Mappa dei cinque itinerari", "五线旅行地图"][i]}</a>}
       {nearbyLocales.map((lang, index) => <a lang={lang === "zh" ? "zh-CN" : lang}
         aria-current={lang === locale ? "page" : undefined} href={nearbyPath(lang, slug)}>{languageNames[index]}</a>)}
     </nav>
